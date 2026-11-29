@@ -80,15 +80,26 @@ const grayscale = (site as { grayscaleCovers?: boolean }).grayscaleCovers !== fa
   .tile__video.is-frame {
     visibility: visible;
   }
-  /* обложка (или первый кадр видео) чёрно-белая, при наведении на плитку — цветная.
-     Включается в админке: «Настройки сайта → Чёрно-белые обложки на главной» (класс tile--bw).
-     Только для устройств с мышью: на телефонах наведения нет, там обложки остаются цветными. */
+  /* Только для устройств с мышью — на телефонах наведения нет.
+     1) При наведении на плитку обложка (картинка или видео) чуть приближается внутри рамки — плавно, за 0.6s.
+     2) Если в админке включено «Настройки сайта → Чёрно-белые обложки на главной» (класс tile--bw),
+        обложка чёрно-белая и при наведении плавно (0.4s) становится цветной. */
   @media (hover: hover) {
+    .tile__cover img,
+    .tile__video {
+      transition:
+        transform 0.6s ease,
+        filter 0.4s ease;
+    }
+    .tile:hover .tile__cover img,
+    .tile:hover .tile__video,
+    .tile:focus-visible .tile__cover img,
+    .tile:focus-visible .tile__video {
+      transform: scale(1.04); /* насколько приближается: 1.04 = на 4 % */
+    }
     .tile--bw .tile__cover img,
     .tile--bw .tile__video {
       filter: grayscale(1);
-      /* плавный переход в цвет и обратно; длительность — 0.4s */
-      transition: filter 0.4s ease;
     }
     .tile--bw:hover .tile__cover img,
     .tile--bw:hover .tile__video,
