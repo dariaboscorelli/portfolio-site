@@ -4,8 +4,9 @@ import { u } from '../lib/url';
 
 // Имя в шапке время от времени «шифруется» в одно из этих слов и обратно (скрипт ниже)
 const WORDS = ['Дизайнер', 'Брендинг', 'Киберспорт', 'Айдентика', 'Упаковка', 'Реклама', 'SMM', 'Трансляции'];
-// ширина под самое длинное слово: шрифт моноширинный, поэтому меню рядом не сдвигается
-const nameWidth = Math.max(site.name.length, ...WORDS.map((w) => w.length));
+// ширина места под имя закреплена по длине имени (шрифт моноширинный), поэтому меню стоит как в макете
+// и не дёргается при смене слов; слова чуть длиннее имени просто заходят в промежуток перед меню
+const nameWidth = site.name.length;
 ---
 
 <header class="header">
@@ -15,7 +16,7 @@ const nameWidth = Math.max(site.name.length, ...WORDS.map((w) => w.length));
       href={u('/')}
       aria-label={site.name}
       data-words={JSON.stringify(WORDS)}
-      style={`min-width: ${nameWidth}ch`}>{site.name}</a
+      style={`width: ${nameWidth}ch`}>{site.name}</a
     >
     <nav class="header__nav">
       <a href={u('/')}>Работы</a>
