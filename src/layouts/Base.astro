@@ -2,6 +2,7 @@
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/latin-700.css';
 import '../styles/global.css';
+import Loader from '../components/Loader.astro';
 
 interface Props {
   title: string;
@@ -18,8 +19,36 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=1440" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
+    <script is:inline>
+      // Экран загрузки (components/Loader.astro): только один раз — при первом открытии сайта во вкладке.
+      // При переходах по сайту, обновлении страницы и кнопках «Назад»/«Вперёд» он не показывается.
+      // Чтобы посмотреть ещё раз — добавить к адресу ?loader
+      (function () {
+        try {
+          var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+          if (nav && nav.type === 'back_forward') return;
+          var force = /[?&]loader\b/.test(location.search);
+          if (!force && sessionStorage.getItem('loader-shown')) return;
+          sessionStorage.setItem('loader-shown', '1');
+        } catch (e) {
+          return;
+        }
+        var root = document.documentElement;
+        root.classList.add('is-loading');
+        var stop = function () {
+          root.classList.remove('is-loading');
+        };
+        // страховка: если что-то пошло не так, через 6 секунд сайт всё равно откроется
+        setTimeout(stop, 6000);
+        // вернулись на страницу кнопкой «Назад», а браузер достал её из памяти посреди заставки — сразу убираем
+        addEventListener('pageshow', function (e) {
+          if (e.persisted) stop();
+        });
+      })();
+    </script>
   </head>
   <body id="top">
+    <Loader />
     <slot />
   </body>
 </html>

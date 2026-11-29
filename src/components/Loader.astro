@@ -1,0 +1,193 @@
+---
+// Экран загрузки. Показывается один раз — при первом заходе на сайт в этой вкладке браузера
+// (включает его скрипт в <head> в Base.astro). Посмотреть ещё раз: добавить к адресу ?loader
+import site from '../data/site.json';
+
+// направления работы — быстро сменяют друг друга, пока грузится сайт; в конце — имя
+const WORDS = ['Айдентика', 'Упаковка', 'Реклама', 'SMM', 'Трансляции', 'HUD'];
+---
+
+<div class="loader" aria-hidden="true" data-words={JSON.stringify(WORDS)} data-name={site.name}>
+  <div class="loader__row">
+    <span>{site.home.eyebrow}</span>
+    <span>{site.home.title}</span>
+  </div>
+  <p class="loader__word"></p>
+  <div class="loader__row">
+    <span>Загрузка</span>
+    <span class="loader__count">000</span>
+  </div>
+  <span class="loader__bar"></span>
+</div>
+
+<style>
+  .loader {
+    display: none;
+  }
+  :global(html.is-loading) {
+    overflow: hidden;
+  }
+  :global(html.is-loading) .loader {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px 40px 40px;
+    background: var(--bg);
+    text-transform: uppercase;
+  }
+  .loader__row {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: normal;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .loader__count {
+    color: var(--text);
+  }
+  .loader__word {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 210px;
+    line-height: 0.9;
+    letter-spacing: 2px;
+    text-align: center;
+    white-space: nowrap;
+    color: var(--text);
+    /* слово появляется, когда загрузился шрифт Druk, — без подмены шрифта на глазах */
+    visibility: hidden;
+  }
+  .loader.is-ready .loader__word {
+    visibility: visible;
+  }
+  .loader__word.is-name {
+    color: var(--accent);
+  }
+  /* красная полоса внизу — заполняется рывками, по 10 % */
+  .loader__bar {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--accent);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  /* вспышка перед уходом: экран на мгновение становится красным */
+  .loader.is-flash {
+    background: var(--accent);
+  }
+  .loader.is-flash .loader__row,
+  .loader.is-flash .loader__count,
+  .loader.is-flash .loader__word {
+    color: var(--dark);
+  }
+  /* уход: экран срезается снизу вверх ступеньками, без плавности */
+  .loader.is-out {
+    animation: loader-out 0.36s steps(6, end) forwards;
+  }
+  @keyframes loader-out {
+    to {
+      clip-path: inset(0 0 100% 0);
+    }
+  }
+</style>
+
+<script>
+  const root = document.documentElement;
+  const loader = document.querySelector<HTMLElement>('.loader');
+
+  if (loader && root.classList.contains('is-loading')) {
+    const word = loader.querySelector<HTMLElement>('.loader__word')!;
+    const count = loader.querySelector<HTMLElement>('.loader__count')!;
+    const bar = loader.querySelector<HTMLElement>('.loader__bar')!;
+    const words: string[] = JSON.parse(loader.dataset.words ?? '[]');
+    const name = loader.dataset.name ?? '';
+
+    const STEP = 170; // мс — сколько стоит каждое слово
+    const GLITCH = 60; // мс — в начале каждого слова вместо букв случайные символы
+    const RUN = words.length * STEP; // за это время счётчик доходит до 100
+    const HOLD = 420; // мс — сколько стоит имя
+    const FLASH = 90; // мс — красная вспышка
+    const MAX_WAIT = 3000; // дольше этого сайт не ждём, даже если что-то ещё грузится
+    const CHARS = 'АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЭЮЯ#%&*/<>01';
+
+    const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+    const scramble = (s: string, keep = 0) =>
+      [...s].map((ch, i) => (i < keep || ch === ' ' ? ch : CHARS[(Math.random() * CHARS.length) | 0])).join('');
+    const setProgress = (p: number) => {
+      count.textContent = String(Math.round(p * 100)).padStart(3, '0');
+      bar.style.transform = `scaleX(${Math.floor(p * 10) / 10})`;
+    };
+
+    let pageLoaded = document.readyState === 'complete';
+    addEventListener('load', () => (pageLoaded = true), { once: true });
+
+    const finish = () => {
+      root.classList.remove('is-loading');
+      loader.remove();
+    };
+
+    // имя: буквы собираются из случайных символов слева направо, потом вспышка и уход
+    const outro = async () => {
+      word.classList.add('is-name');
+      setProgress(1);
+      const start = performance.now();
+      await new Promise<void>((done) => {
+        const frame = (now: number) => {
+          const keep = Math.floor((now - start) / 30);
+          word.textContent = scramble(name, keep);
+          if (keep < name.length) requestAnimationFrame(frame);
+          else done();
+        };
+        requestAnimationFrame(frame);
+      });
+      word.textContent = name;
+      await wait(HOLD);
+      loader.classList.add('is-flash');
+      await wait(FLASH);
+      loader.classList.remove('is-flash');
+      loader.classList.add('is-out');
+      loader.addEventListener('animationend', finish, { once: true });
+    };
+
+    (async () => {
+      // ждём шрифт Druk, но не дольше 0,8 секунды (и не застреваем, если он не загрузился)
+      await Promise.race([document.fonts.load('900 100px "Druk Cyr"').catch(() => {}), wait(800)]);
+
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        // если в системе включено «уменьшить движение» — только имя, без смены слов и вспышки
+        word.textContent = name;
+        word.classList.add('is-name');
+        loader.classList.add('is-ready');
+        setProgress(1);
+        await wait(600);
+        finish();
+        return;
+      }
+
+      loader.classList.add('is-ready');
+      const start = performance.now();
+      const frame = (now: number) => {
+        const t = now - start;
+        // сайт загрузился (или ждём уже слишком долго) — переходим к имени
+        if (t >= RUN && (pageLoaded || t >= MAX_WAIT)) {
+          outro();
+          return;
+        }
+        const i = Math.min(Math.floor(t / STEP), words.length - 1);
+        word.textContent = t - i * STEP < GLITCH ? scramble(words[i]) : words[i];
+        // пока сайт не загрузился, счётчик останавливается на 99
+        setProgress(Math.min(t / RUN, pageLoaded ? 1 : 0.99));
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    })();
+  }
+</script>
