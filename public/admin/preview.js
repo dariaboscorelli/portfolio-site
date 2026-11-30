@@ -303,7 +303,7 @@
             h('p', { className: 'footer__title' }, 'Давайте работать', h('br'), 'вместе'),
             h('div', { className: 'footer__contacts' }, h('span', null, d.email || ''), h('span', null, 'Telegram ↗'), h('span', null, 'Behance ↗')),
           ),
-          h('div', { className: 'footer__bottom' }, h('p', null, '© ' + (d.year || '') + ' ' + name), h('span', { className: 'footer__up' }, 'Наверх ↑')),
+          h('div', { className: 'footer__bottom' }, h('p', null, '© ' + (d.year || '') + ' dariaboscorelli'), h('span', { className: 'footer__up' }, 'Наверх ↑')),
         )),
       );
     },

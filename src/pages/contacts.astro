@@ -15,26 +15,26 @@ import site from '../data/site.json';
           <p class="contacts__label">ПОЧТА</p>
           <p class="contacts__value">{site.email}</p>
           <button type="button" class="contacts__action" data-copy={site.email}>
-            <span class="br">[</span> Скопировать <span class="br">]</span>
+            Скопировать
           </button>
         </div>
         <div class="contacts__row">
           <p class="contacts__label">TELEGRAM</p>
           <p class="contacts__value">@{site.telegram}</p>
           <a class="contacts__action" href={`https://t.me/${site.telegram}`} target="_blank" rel="noopener">
-            <span class="br">[</span> Открыть ↗ <span class="br">]</span>
+            Открыть ↗
           </a>
         </div>
         <div class="contacts__row">
           <p class="contacts__label">РЕЗЮМЕ</p>
           <p class="contacts__value">{site.resumeNote}</p>
           <a class="contacts__action" href={u(site.resume)} download>
-            <span class="br">[</span> Скачать ↓ <span class="br">]</span>
+            Скачать ↓
           </a>
         </div>
       </div>
     </main>
-    <p class="contacts-page__copy">© {site.year} {site.name}</p>
+    <p class="contacts-page__copy">© {site.year} dariaboscorelli</p>
   </div>
 </Base>
 
@@ -86,9 +86,6 @@ import site from '../data/site.json';
     text-transform: uppercase;
     white-space: nowrap;
     line-height: 1.45;
-  }
-  .contacts__action .br {
-    color: var(--accent);
   }
   .contacts-page__copy {
     position: absolute;
