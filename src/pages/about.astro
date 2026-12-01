@@ -1,5 +1,6 @@
 ---
 import { u } from '../lib/url';
+import { optSrc } from '../lib/opt';
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -14,7 +15,7 @@ import { lines } from '../lib/images';
   <main class="layout">
     <aside class="layout__aside about-aside">
       <div class="about-aside__photo ph">
-        {about.photo && <img src={u(about.photo)} alt={site.name} />}
+        {about.photo && <img src={optSrc(about.photo, 960)} alt={site.name} />}
       </div>
       <a class="btn btn--outline" href={u(site.resume)} target="_blank" rel="noopener">Резюме PDF →</a>
     </aside>

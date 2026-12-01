@@ -2,3 +2,5 @@ node_modules/
 dist/
 .astro/
 .claude/
+# лёгкие копии картинок — создаются при сборке (scripts/optimize-images.mjs)
+public/_opt/

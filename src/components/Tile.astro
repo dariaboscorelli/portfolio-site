@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { u } from '../lib/url';
+import { optSrc } from '../lib/opt';
 import site from '../data/site.json';
 
 interface Props {
@@ -24,7 +25,8 @@ const grayscale = (site as { grayscaleCovers?: boolean }).grayscaleCovers !== fa
     // если не загружены ни обложка, ни видео — блока обложки нет совсем, плитка из одного текста
     (cover || coverVideo) && (
       <div class="tile__cover ph" style={`aspect-ratio: 468 / ${coverHeight}`}>
-        {cover && <img src={u(cover)} alt={title} loading="lazy" decoding="async" />}
+        {/* лёгкая копия 960 px: плитка шириной 468 px чёткая и на экранах высокой чёткости */}
+        {cover && <img src={optSrc(cover, 960)} alt={title} loading="lazy" decoding="async" />}
         {coverVideo && (
           // ролик играет, пока курсор на плитке. Если есть обложка-картинка — ролик грузится только
           // при первом наведении (preload="none"). Если обложки нет — сразу подгружается начало ролика,

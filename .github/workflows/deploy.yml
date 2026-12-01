@@ -26,6 +26,13 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # лёгкие копии картинок с прошлых публикаций: заново сжимаются только новые и заменённые картинки
+      - uses: actions/cache@v4
+        with:
+          path: public/_opt
+          key: opt-${{ hashFiles('public/images/uploads/**') }}
+          restore-keys: opt-
+      # сначала делает лёгкие копии картинок (scripts/optimize-images.mjs), потом собирает сайт
       - run: npm run build
       # админка работает с адреса на Netlify, на GitHub Pages она не нужна
       - run: rm -rf dist/admin

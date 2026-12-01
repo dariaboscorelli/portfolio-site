@@ -1,6 +1,7 @@
 ---
 import { ratioOf } from '../lib/images';
 import { u } from '../lib/url';
+import { optSrc, optSrcset } from '../lib/opt';
 
 interface Props {
   src?: string;
@@ -21,13 +22,23 @@ const ratio = (video && ratioOf(video)) || ratioOf(src) || fallbackRatio;
   // если не загружены ни картинка, ни видео — ничего не выводим (никакого серого прямоугольника)
   (src || video) && (
     <figure class="case-image ph" style={`aspect-ratio: ${ratio}`}>
-      {src && <img src={u(src)} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />}
+      {/* лёгкие копии: браузер сам берёт 960 или 1920 px в зависимости от экрана (колонка кейса — 960 px) */}
+      {src && (
+        <img
+          src={optSrc(src, 960)}
+          srcset={optSrcset(src)}
+          sizes="960px"
+          alt={alt}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+        />
+      )}
       {video &&
         (eager ? (
-          <video src={u(video)} poster={u(src)} autoplay muted loop playsinline preload="auto" aria-label={alt || undefined} />
+          <video src={u(video)} poster={optSrc(src, 1920)} autoplay muted loop playsinline preload="auto" aria-label={alt || undefined} />
         ) : (
           // видео ниже первого экрана начинает грузиться и играть, только когда до него долистали
-          <video src={u(video)} poster={u(src)} muted loop playsinline preload="none" data-inview aria-label={alt || undefined} />
+          <video src={u(video)} poster={optSrc(src, 1920)} muted loop playsinline preload="none" data-inview aria-label={alt || undefined} />
         ))}
     </figure>
   )
