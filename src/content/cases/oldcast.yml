@@ -27,18 +27,18 @@ sections:
       логотип появляется на экране старого телевизора, на газете и на этикетке."
     media:
       - type: image
-        src: /images/uploads/oldcast_1.jpg
+        src: /images/uploads/oldcast-01.jpg
       - type: image
-        src: /images/uploads/oldcast_2.jpg
+        src: /images/uploads/oldcast-02.jpg
       - type: image
-        src: /images/uploads/oldcast_3.jpg
+        src: /images/uploads/oldcast-03.jpg
       - type: image
-        src: /images/uploads/oldcast_4.jpg
+        src: /images/uploads/oldcast-04.jpg
       - type: image
-        src: /images/uploads/oldcast_5.jpg
+        src: /images/uploads/oldcast-05.jpg
       - type: image
-        src: /images/uploads/oldcast_6.jpg
+        src: /images/uploads/oldcast-06.jpg
       - type: image
-        src: /images/uploads/oldcast_7.jpg
+        src: /images/uploads/oldcast-07.jpg
       - type: image
-        src: /images/uploads/oldcast_8.jpg
+        src: /images/uploads/oldcast-08.jpg

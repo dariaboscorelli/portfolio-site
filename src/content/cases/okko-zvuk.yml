@@ -25,12 +25,12 @@ sections:
       и контакты салона видны с первого взгляда.
     media:
       - type: image
-        src: /images/uploads/frame-1321318609.png
+        src: /images/uploads/okko-zvuk-01.jpg
       - type: image
-        src: /images/uploads/frame-1321318610.png
+        src: /images/uploads/okko-zvuk-02.jpg
       - type: image
-        src: /images/uploads/frame-1321318611.png
+        src: /images/uploads/okko-zvuk-03.jpg
       - type: image
-        src: /images/uploads/frame-1321318612.png
+        src: /images/uploads/okko-zvuk-04.jpg
       - type: image
-        src: /images/uploads/frame-1321318613.png
+        src: /images/uploads/okko-zvuk-05.jpg

@@ -27,21 +27,21 @@ sections:
   - label: РЕЗУЛЬТАТ
     media:
       - type: image
-        src: /images/uploads/wpl_1-5-.png
+        src: /images/uploads/pari-tsar-gory-01.jpg
       - type: image
-        src: /images/uploads/wpl_1-6-.png
+        src: /images/uploads/pari-tsar-gory-02.jpg
       - type: image
-        src: /images/uploads/wpl_1-7-.png
+        src: /images/uploads/pari-tsar-gory-03.jpg
       - type: image
-        src: /images/uploads/wpl_1-8-.png
+        src: /images/uploads/pari-tsar-gory-04.jpg
       - type: image
-        src: /images/uploads/wpl_1-1-.png
+        src: /images/uploads/pari-tsar-gory-05.jpg
       - type: image
-        src: /images/uploads/wpl_1-2-.png
+        src: /images/uploads/pari-tsar-gory-06.jpg
       - type: image
-        src: /images/uploads/wpl_1-3-.png
+        src: /images/uploads/pari-tsar-gory-07.jpg
       - type: image
-        src: /images/uploads/wpl_1-4-.png
+        src: /images/uploads/pari-tsar-gory-08.jpg
     text: "HUD и эфирная графика шли на трансляциях матчей, а SMM-пакет - в соцсетях
       турнира. Все шаблоны в одном стиле: фиолетовый цвет, оранжевый акцент
       Winline и 3D-оружие из игры."

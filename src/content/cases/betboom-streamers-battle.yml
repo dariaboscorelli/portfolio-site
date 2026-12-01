@@ -32,22 +32,22 @@ sections:
       формате.
     media:
       - type: image
-        src: /images/uploads/betboom-streamers-03.webp
+        src: /images/uploads/betboom-streamers-battle-01.jpg
       - type: image
-        src: /images/uploads/betboom-streamers-04.webp
+        src: /images/uploads/betboom-streamers-battle-02.jpg
       - type: image
         video: /images/uploads/desktop-2026.12.01-21.32.38.06.dvr-trim.mp4
       - type: image
-        src: /images/uploads/betboom-streamers-05.webp
+        src: /images/uploads/betboom-streamers-battle-03.jpg
       - type: image
         video: /images/uploads/desktop-2026.12.01-21.29.45.05.dvr-trim_web.mp4
       - type: image
-        src: /images/uploads/betboom-streamers-06.webp
+        src: /images/uploads/betboom-streamers-battle-04.jpg
       - type: image
-        src: /images/uploads/betboom-streamers-07.webp
+        src: /images/uploads/betboom-streamers-battle-05.jpg
       - type: video
         video: /images/uploads/desktop-2026.12.01-21.32.38.06.dvr-trim_web.mp4
       - type: image
-        src: /images/uploads/betboom-streamers-01.webp
+        src: /images/uploads/betboom-streamers-battle-06.jpg
       - type: image
-        src: /images/uploads/betboom-streamers-02.webp
+        src: /images/uploads/betboom-streamers-battle-07.jpg

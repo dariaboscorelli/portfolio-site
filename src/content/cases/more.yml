@@ -30,6 +30,8 @@ sections:
       в трансляцию. Сцена выглядела цельно: прослеживался KV турнира, а зрители в зале легко следили за ходом матча и составами команд.
     media:
       - type: image
-        src: /images/uploads/hud-в-игре-—-крупно2.png
+        src: /images/uploads/more-01.jpg
+      - type: image
+        src: /images/uploads/more-02.jpg
       - type: video
         video: /images/uploads/desktop-2026.11.25-01.22.57.06.dvr-trim.mp4

@@ -23,10 +23,10 @@ sections:
       3D-образы героев Dota 2 делают посты команды узнаваемыми в ленте."
     media:
       - type: image
-        src: /images/uploads/avulus_1.jpg
+        src: /images/uploads/avulus-esports-01.jpg
       - type: image
-        src: /images/uploads/avulus_2.jpg
+        src: /images/uploads/avulus-esports-02.jpg
       - type: image
-        src: /images/uploads/avulus_3.jpg
+        src: /images/uploads/avulus-esports-03.jpg
       - type: image
-        src: /images/uploads/avulus_4.jpg
+        src: /images/uploads/avulus-esports-04.jpg

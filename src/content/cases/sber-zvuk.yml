@@ -25,13 +25,13 @@ sections:
       всех пожеланий клиента.
     media:
       - type: image
-        src: /images/uploads/frame-1321318609.jpg
+        src: /images/uploads/sber-zvuk-01.jpg
       - type: image
-        src: /images/uploads/frame-21323223347226346.jpg
+        src: /images/uploads/sber-zvuk-02.jpg
       - type: image
-        src: /images/uploads/frame-2147223223223236347.jpg
+        src: /images/uploads/sber-zvuk-03.jpg
       - type: image
-        src: /images/uploads/frame-122147226348.jpg
+        src: /images/uploads/sber-zvuk-04.jpg
   - label: ФАНФАКТ
     text: |-
       Была выполнена работа объёмом в 14 400 макетов за одну кампанию:

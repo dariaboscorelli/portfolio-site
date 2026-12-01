@@ -26,10 +26,10 @@ sections:
       та же типографика и одинаковая подача оффера."
     media:
       - type: image
-        src: /images/uploads/csfail_1111.jpg
+        src: /images/uploads/csfail-01.jpg
       - type: image
-        src: /images/uploads/csfail_11112.jpg
+        src: /images/uploads/csfail-02.jpg
       - type: image
-        src: /images/uploads/csfail_11113.jpg
+        src: /images/uploads/csfail-03.jpg
       - type: image
-        src: /images/uploads/csfail_11114.jpg
+        src: /images/uploads/csfail-04.jpg
