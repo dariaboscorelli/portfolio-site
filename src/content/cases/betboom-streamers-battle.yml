@@ -4,9 +4,10 @@ tag: КИБЕРСПОРТ · ТУРНИР · ТРАНСЛЯЦИЯ · SMM · GAME
 category: esports
 summary: "Графика для турнира BetBoom Streamers Battle по CS2: эфирный пакет,
   игровой HUD, SMM-пакет и ИИ-портреты стримеров."
-order: 23
+order: 1
 showOnHome: true
-coverHeight: 400
+cover: /images/uploads/936x1040-1.jpg
+coverHeight: 520
 lead: "Графика для турнира BetBoom Streamers Battle по CS2: эфирный пакет,
   игровой HUD, SMM-пакет и ИИ-портреты стримеров."
 client: BetBoom
