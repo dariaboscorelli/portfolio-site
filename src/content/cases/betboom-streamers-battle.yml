@@ -1,0 +1,53 @@
+slug: betboom-streamers-battle
+title: BETBOOM STREAMERS BATTLE
+tag: КИБЕРСПОРТ · ТУРНИР · ТРАНСЛЯЦИЯ · SMM · GAME HUD
+category: esports
+summary: "Графика для турнира BetBoom Streamers Battle по CS2: эфирный пакет,
+  игровой HUD, SMM-пакет и ИИ-портреты стримеров."
+order: 23
+showOnHome: true
+coverHeight: 400
+lead: "Графика для турнира BetBoom Streamers Battle по CS2: эфирный пакет,
+  игровой HUD, SMM-пакет и ИИ-портреты стримеров."
+client: BetBoom
+role: Ведущий дизайнер
+tools: Figma, Photoshop, Nana Banana
+sections:
+  - label: ЗАДАЧА
+    text: "На основе готового ключевого визуала собрать всю графику турнира: экраны
+      для трансляции, игровой HUD и SMM-пакет для соцсетей. Пакет должен
+      держаться в одном стиле, а стримеров нужно сгенерировать узнаваемо и
+      одинаково по подаче."
+    media: []
+  - label: МОЯ РОЛЬ
+    text: "Разработала трансляционную графику по готовому KV состоящую из 28
+      позиций. Нарисовала игровой HUD. Собрала SMM-пакет: анонсы матчей, кастеры
+      и таланты, интересные факты, посты с чемпионами и другими позициями.
+      Сгенерировала портреты стримеров в единой иллюстративной стилистике
+      турнира."
+  - label: ПРИМЕНЕНИЕ
+    text: Графика сопровождала турнир от заставки перед эфиром до объявления
+      чемпионов, в трансляции и в соцсетях. Портреты стримеров вошли в экраны
+      матчей, карточки игроков и посты, поэтому участников легко узнать в любом
+      формате.
+    media:
+      - type: image
+        src: /images/uploads/betboom-streamers-03.webp
+      - type: image
+        src: /images/uploads/betboom-streamers-04.webp
+      - type: image
+        video: /images/uploads/desktop-2026.12.01-21.32.38.06.dvr-trim.mp4
+      - type: image
+        src: /images/uploads/betboom-streamers-05.webp
+      - type: image
+        video: /images/uploads/desktop-2026.12.01-21.29.45.05.dvr-trim_web.mp4
+      - type: image
+        src: /images/uploads/betboom-streamers-06.webp
+      - type: image
+        src: /images/uploads/betboom-streamers-07.webp
+      - type: video
+        video: /images/uploads/desktop-2026.12.01-21.32.38.06.dvr-trim_web.mp4
+      - type: image
+        src: /images/uploads/betboom-streamers-01.webp
+      - type: image
+        src: /images/uploads/betboom-streamers-02.webp
