@@ -1,0 +1,35 @@
+slug: dota-wtf
+title: DOTA WTF - PREVIEW
+tag: ПРЕВЬЮ · AI
+category: ai
+summary: Обложки для YouTube-выпусков Dota WTF Moments, полностью сделанные с
+  помощью ИИ.
+order: 30
+showOnHome: true
+cover: /images/uploads/631_2-1212112-1.jpg
+coverHeight: 400
+lead: Обложки для YouTube-выпусков Dota WTF Moments, полностью сделанные с
+  помощью ИИ.
+client: DOTA WTF
+role: Дизайнер
+tools: Nana Banana, Chat GPT
+sections:
+  - label: ЗАДАЧА
+    text: Делать обложку к каждому новому выпуску Dota WTF Moments. Обложки должны
+      быть яркими и цеплять в ленте YouTube, в тему видео ролика.
+  - label: МОЯ РОЛЬ
+    text: "Делала обложки целиком с помощью ИИ: героя Dota 2, фон и объёмную надпись
+      WTF Moments с номером выпуска. Под каждый выпуск подбирала свою гамму и
+      настроение и держала общую схему серии: крупный герой слева, надпись
+      справа."
+    media:
+      - type: image
+        src: /images/uploads/dota-wtf-631.webp
+      - type: image
+        src: /images/uploads/dota-wtf-643-651.webp
+      - type: image
+        src: /images/uploads/dota-wtf-657.webp
+      - type: image
+        src: /images/uploads/dota-wtf-652-661.webp
+      - type: image
+        src: /images/uploads/dota-wtf-659.webp
