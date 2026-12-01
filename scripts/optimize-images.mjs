@@ -5,10 +5,18 @@
 import { readdir, readFile, mkdir, unlink, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import sharp from 'sharp';
 import { SRC_DIR, OUT_DIR, WIDTHS, RASTER, hashOf, optName } from '../src/lib/opt-shared.mjs';
 
 const QUALITY = 82; // качество WebP: на глаз как оригинал, вес в разы меньше
+
+// sharp ставится вместе с Astro. Если его вдруг нет — сайт всё равно собирается, просто с оригиналами.
+let sharp;
+try {
+  sharp = (await import('sharp')).default;
+} catch (e) {
+  console.warn(`Сжатие картинок пропущено: не удалось загрузить sharp (${e.message}). Сайт будет с оригиналами.`);
+  process.exit(0);
+}
 
 await mkdir(OUT_DIR, { recursive: true });
 const files = existsSync(SRC_DIR) ? (await readdir(SRC_DIR)).filter((f) => RASTER.test(f)) : [];
@@ -34,12 +42,18 @@ for (const file of files) {
     keep.add(name);
     const out = join(OUT_DIR, name);
     if (!existsSync(out)) {
-      await sharp(buf)
-        .rotate() // учитываем поворот фото с телефона
-        .resize({ width: Math.min(target, width), withoutEnlargement: true })
-        .webp({ quality: QUALITY, effort: 5 })
-        .toFile(out);
-      made++;
+      try {
+        await sharp(buf)
+          .rotate() // учитываем поворот фото с телефона
+          .resize({ width: Math.min(target, width), withoutEnlargement: true })
+          .webp({ quality: QUALITY, effort: 5 })
+          .toFile(out);
+        made++;
+      } catch (e) {
+        // одна неудачная картинка не мешает публикации: на сайте для неё останется оригинал
+        console.warn(`  не удалось сжать ${file}: ${e.message}`);
+        continue;
+      }
     }
     if (target === WIDTHS[0]) {
       before += buf.length;
