@@ -48,7 +48,7 @@ import site from '../data/site.json';
     display: flex;
     flex-direction: column;
     gap: 50px;
-    padding: 96px 40px 120px;
+    padding: 96px var(--page-pad, 40px) 120px;
   }
   .contacts__title {
     font-family: var(--font-condensed);
@@ -89,7 +89,7 @@ import site from '../data/site.json';
   }
   .contacts-page__copy {
     position: absolute;
-    left: 40px;
+    left: var(--page-pad, 40px);
     bottom: 34px;
     font-size: 16px;
     line-height: 1.45;
