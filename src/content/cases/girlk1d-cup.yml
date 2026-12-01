@@ -7,6 +7,7 @@ summary: "Графика для турнира Vapoint GirlK1d Cup по Valorant
   ИИ-портреты агентов."
 order: 4
 showOnHome: true
+cover: /images/uploads/936x1040.jpg
 coverHeight: 520
 lead: "Графика для турнира Vapoint GirlK1d Cup по Valorant в стилистике
   Cyberpunk: эфирный пакет, игровой HUD, оверлей и баннер для Twitch,
@@ -14,4 +15,4 @@ lead: "Графика для турнира Vapoint GirlK1d Cup по Valorant в
 client: VAPOINT
 role: Ведущий дизайнер
 tools: Figma, Photoshop, Nana Banana
-hero: /images/uploads/936x1040.jpg
+hero: ""
