@@ -4,10 +4,11 @@ tag: КИБЕРСПОРТ · ТРАНСЛЯЦИИ
 category: esports
 summary: "Графика для третьего сезона турнира Winline Pro League по
   Counter-Strike 2: HUD трансляции, эфирная графика и SMM-пакет."
-order: 8
+order: 2
 showOnHome: true
-coverVideo: /images/uploads/wpl_web_333.mp4
-coverHeight: 393
+cover: /images/uploads/936x800-1.jpg
+coverVideo: ""
+coverHeight: 400
 lead: "Графика для третьего сезона турнира Winline Pro League по Counter-Strike
   2: HUD трансляции, эфирная графика и SMM-пакет."
 client: Winline
