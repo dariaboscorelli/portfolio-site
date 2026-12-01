@@ -5,7 +5,7 @@ category: esports
 summary: "Оформление экранов на сцене турнира FISSURE Playground по
   Counter-Strike 2: статичная графика для LED-экранов и раскадровки для
   моушен-дизайнера."
-order: 1
+order: 9
 showOnHome: true
 cover: /images/uploads/обложка.png
 coverVideo: /images/uploads/fpg_cs2-original.mp4
