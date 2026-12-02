@@ -4,10 +4,11 @@ tag: РЕКЛАМА
 category: ads
 summary: "Рекламные макеты для музыкального сервиса Звук: креативы для
   таргетированной и контекстной рекламы."
-order: 11
+order: 5
 showOnHome: true
+cover: /images/uploads/sber-zvuk-cover.jpg
 coverVideo: /images/uploads/zvuk_2.mp4
-coverHeight: 400
+coverHeight: 520
 lead: |-
   Рекламные макеты для музыкального сервиса Звук: креативы
   для таргетированной и контекстной рекламы.
