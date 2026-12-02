@@ -36,10 +36,18 @@ sections:
       поэтому не выбивается из эфира."
     media:
       - type: video
-        video: /images/uploads/girlk1d-cup-01.mp4
-      - type: video
         video: /images/uploads/girlk1d-cup-02.mp4
-      - type: video
-        video: /images/uploads/girlk1d-cup-03.mp4
-      - type: video
-        video: /images/uploads/girlk1d-cup-04.mp4
+      - type: row
+        gap: 16
+        images:
+          - video: /images/uploads/girlk1d-cup-03.mp4
+          - video: /images/uploads/girlk1d-cup-01.mp4
+      - type: image
+        src: /images/uploads/girlk1d-cup-agents.jpg
+      - type: image
+        src: /images/uploads/girlk1d-cup-squares.jpg
+      - type: row
+        gap: 20
+        images:
+          - src: /images/uploads/girlk1d-cup-banner.jpg
+          - video: /images/uploads/girlk1d-cup-04.mp4
