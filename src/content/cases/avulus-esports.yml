@@ -1,7 +1,8 @@
 slug: avulus-esports
 title: avulus esports
 tag: КИБЕРСПОРТ
-category: esports
+category:
+  - ads
 summary: "SMM-макеты для киберспортивной команды Avulus по Dota 2: анонсы
   матчей, расписание, результаты и посты со спонсором."
 order: 3

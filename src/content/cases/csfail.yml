@@ -1,7 +1,10 @@
 slug: csfail
 title: CSFAIL
 tag: КИБЕРСПОРТ · SMM
-category: esports
+category:
+  - esports
+  - kv
+  - ads
 summary: "Новый SMM-стиль и серия постов для CSFAIL: анонсы обновлений, ивенты,
   розыгрыши и бонусы."
 order: 9

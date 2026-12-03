@@ -1,7 +1,8 @@
 slug: blix-gg
 title: Blix.GG
 tag: КИБЕРСПОРТ · ПРЕВЬЮ
-category: esports
+category:
+  - esports
 summary: "Обложки для статей и гайдов BLIX об играх: CS2, Overwatch 2 и игровые
   новинки."
 order: 16

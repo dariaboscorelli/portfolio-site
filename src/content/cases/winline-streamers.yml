@@ -1,7 +1,9 @@
 slug: winline-streamers
 title: WINLINE & STREAMERS
 tag: КИБЕРСПОРТ
-category: esports
+category:
+  - esports
+  - ads
 summary: "Рекламная интеграция Winline: сценарий и раскадровка ролика, баннеры
   для трансляций."
 order: 15

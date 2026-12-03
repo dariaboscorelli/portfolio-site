@@ -1,7 +1,8 @@
 slug: event-group
 title: EVENT GROUP
 tag: ПРЕЗЕНТАЦИЯ
-category: presentations
+category:
+  - kv
 summary: Коммерческое предложение для SPB Event Group - компании, которая
   обеспечивает технику и безопасность на крупных городских мероприятиях.
 order: 14

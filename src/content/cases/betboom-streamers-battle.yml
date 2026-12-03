@@ -1,7 +1,9 @@
 slug: betboom-streamers-battle
 title: BETBOOM STREAMERS BATTLE
 tag: КИБЕРСПОРТ · ТУРНИР · ТРАНСЛЯЦИЯ · SMM · GAME HUD
-category: esports
+category:
+  - esports
+  - ads
 summary: "Графика для турнира BetBoom Streamers Battle по CS2: эфирный пакет,
   игровой HUD, SMM-пакет и ИИ-портреты стримеров."
 order: 1

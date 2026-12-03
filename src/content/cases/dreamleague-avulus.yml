@@ -1,7 +1,8 @@
 slug: oxdetox
 title: Oxdetox.by
 tag: РЕКЛАМА · SMM
-category: ads
+category:
+  - ads
 summary: Посты и сторис для Instagram сервиса доставки рационов питания OxDetox.by.
 order: 12
 showOnHome: true

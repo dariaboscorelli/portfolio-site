@@ -1,7 +1,10 @@
 slug: dushevniy-festival
 title: Душевный фестиваль
 tag: БРЕНДИНГ
-category: ads
+category:
+  - kv
+  - print
+  - ads
 summary: "Рекламная и печатная продукция для концерта «Душевный фестиваль»:
   афиши, баннеры, полиграфия для площадки."
 order: 6

@@ -1,7 +1,8 @@
 slug: dota-wtf
 title: DOTA WTF - PREVIEW
 tag: ПРЕВЬЮ · AI
-category: ai
+category:
+  - esports
 summary: Обложки для YouTube-выпусков Dota WTF Moments, полностью сделанные с
   помощью ИИ.
 order: 17

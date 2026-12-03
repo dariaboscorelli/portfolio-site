@@ -48,12 +48,11 @@ collections:
         multiple: true
         hint: 'Можно выбрать несколько — кейс появится в каждом из этих фильтров.'
         options:
+          # тот же список, что в src/lib/categories.ts
           - { label: 'Киберспорт и трансляции', value: esports }
-          - { label: 'Брендинг и упаковка', value: branding }
+          - { label: 'Разработка Key Visual', value: kv }
+          - { label: 'Печатная продукция', value: print }
           - { label: 'Реклама и SMM', value: ads }
-          - { label: 'Спецпроекты и веб', value: special }
-          - { label: 'ИИ-генерации', value: ai }
-          - { label: 'Презентации', value: presentations }
       - { name: summary, label: 'Строка под названием на плитке', widget: string, required: false }
       - { name: order, label: 'Порядок на главной', widget: number, value_type: int, min: 1, hint: '1, 2, 3… Нечётные встают в левую колонку, чётные — в правую.' }
       - { name: showOnHome, label: 'Показывать на главной', widget: boolean, default: true, required: false }

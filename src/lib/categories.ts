@@ -1,11 +1,10 @@
-// Направления для фильтра на главной (порядок — как в макете)
+// Направления для фильтра на главной (в этом порядке они стоят в фильтре).
+// Если меняете список — поменяйте и варианты поля category в public/admin/config.yml.
 export const CATEGORIES = [
   { id: 'esports', title: 'Киберспорт и трансляции' },
-  { id: 'branding', title: 'Брендинг и упаковка' },
+  { id: 'kv', title: 'Разработка Key Visual' },
+  { id: 'print', title: 'Печатная продукция' },
   { id: 'ads', title: 'Реклама и SMM' },
-  { id: 'special', title: 'Спецпроекты и веб' },
-  { id: 'ai', title: 'ИИ-генерации' },
-  { id: 'presentations', title: 'Презентации' },
 ] as const;
 
 export const CATEGORY_IDS = CATEGORIES.map((c) => c.id) as unknown as [

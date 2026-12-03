@@ -1,7 +1,9 @@
 slug: oldcast
 title: OLDCAST (WINLINE x DREAD)
 tag: КИБЕРСПОРТ · ПЕЧАТНАЯ ПРОДУКЦИЯ
-category: esports
+category:
+  - esports
+  - print
 summary: "Новогодняя студия в стиле советской квартиры для трансляций Old Cast
   при поддержке Winline: 3D-макет студии и вся печатная продукция для съёмок."
 order: 7

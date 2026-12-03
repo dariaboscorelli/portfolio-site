@@ -1,7 +1,8 @@
 slug: fissure-cs2
 title: FISSURE PLAYGROUND COUNTER STRIKE 2
 tag: КИБЕРСПОРТ · ТРАНСЛЯЦИИ
-category: esports
+category:
+  - esports
 summary: "Оформление экранов на сцене турнира FISSURE Playground по
   Counter-Strike 2: статичная графика для LED-экранов и раскадровки для
   моушен-дизайнера."

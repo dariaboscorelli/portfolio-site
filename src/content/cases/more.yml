@@ -1,7 +1,8 @@
 slug: more
 title: "Rise of legends "
 tag: КИБЕРСПОРТ И ТРАНСЛЯЦИИ
-category: esports
+category:
+  - esports
 summary: "Оформление сценических экранов турнира Rise of Legends по Mobile
   Legends: Bang Bang на основе готового Key Visual."
 order: 13
