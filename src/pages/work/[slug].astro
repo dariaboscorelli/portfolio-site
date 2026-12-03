@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import CaseImage from '../../components/CaseImage.astro';
+import Lightbox from '../../components/Lightbox.astro';
 import site from '../../data/site.json';
 import { lines, pad2, ratioOf } from '../../lib/images';
 
@@ -71,20 +72,24 @@ const passport = [
                 <CaseImage src={m.src} video={m.video} alt={m.alt} />
               ) : m.type === 'row' ? (
                 // в ряду выводим только элементы с картинкой или видео; пустой ряд не выводим совсем
-                m.images.some((img) => img.src || img.video) && (
-                  <div class="case-row" style={`gap: ${m.gap}px`}>
-                    {m.images
-                      .filter((img) => img.src || img.video)
-                      .map((img) => {
-                        const r = (img.video && ratioOf(img.video)) || ratioOf(img.src) || 16 / 9;
-                        return (
-                          <div class="case-row__item" style={`flex: ${r} 1 0`}>
-                            <CaseImage src={img.src} video={img.video} alt={img.alt} />
-                          </div>
-                        );
-                      })}
-                  </div>
-                )
+                m.images.some((img) => img.src || img.video) &&
+                (() => {
+                  const items = m.images
+                    .filter((img) => img.src || img.video)
+                    .map((img) => ({ img, r: (img.video && ratioOf(img.video)) || ratioOf(img.src) || 16 / 9 }));
+                  const total = items.reduce((s, it) => s + it.r, 0);
+                  const free = 960 - m.gap * (items.length - 1);
+                  return (
+                    <div class="case-row" style={`gap: ${m.gap}px`}>
+                      {items.map(({ img, r }) => (
+                        <div class="case-row__item" style={`flex: ${r} 1 0`}>
+                          {/* sizes — ширина этой картинки в ряду, чтобы браузер не грузил копию на всю колонку */}
+                          <CaseImage src={img.src} video={img.video} alt={img.alt} sizes={`${Math.ceil((free * r) / total)}px`} />
+                        </div>
+                      ))}
+                    </div>
+                  );
+                })()
               ) : (
                 <p class="case-caption">{m.text}</p>
               ),
@@ -95,6 +100,7 @@ const passport = [
     </div>
   </main>
   <Footer />
+  <Lightbox />
 </Base>
 
 <style>

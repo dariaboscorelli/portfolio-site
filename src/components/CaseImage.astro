@@ -12,8 +12,10 @@ interface Props {
   fallbackRatio?: number;
   /** первый экран страницы: грузить сразу */
   eager?: boolean;
+  /** ширина картинки на странице (для выбора лёгкой копии); в ряду она уже колонки */
+  sizes?: string;
 }
-const { src, alt = '', video, fallbackRatio = 16 / 9, eager = false } = Astro.props;
+const { src, alt = '', video, fallbackRatio = 16 / 9, eager = false, sizes = '960px' } = Astro.props;
 // если есть видео — рамка по пропорциям видео, иначе по картинке
 const ratio = (video && ratioOf(video)) || ratioOf(src) || fallbackRatio;
 ---
@@ -27,11 +29,15 @@ const ratio = (video && ratioOf(video)) || ratioOf(src) || fallbackRatio;
         <img
           src={optSrc(src, 960)}
           srcset={optSrcset(src)}
-          sizes="960px"
+          sizes={sizes}
           alt={alt}
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
         />
+      )}
+      {/* клик по картинке открывает её крупно (components/Lightbox.astro); у видео такого нет */}
+      {src && !video && (
+        <button type="button" class="case-image__zoom" data-full={u(src)} aria-label="Открыть картинку крупно" />
       )}
       {video &&
         (eager ? (
@@ -57,6 +63,17 @@ const ratio = (video && ratioOf(video)) || ratioOf(src) || fallbackRatio;
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+  .case-image__zoom {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: zoom-in;
+  }
+  .case-image__zoom:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
   }
 </style>
 

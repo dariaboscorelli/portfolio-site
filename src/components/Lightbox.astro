@@ -1,0 +1,165 @@
+---
+// Просмотр картинки кейса крупно: клик по картинке открывает её на весь экран,
+// закрывается крестиком, клавишей Esc или кликом в любое место.
+// Сначала показываем уже загруженную копию со страницы, затем подменяем на оригинал в полном качестве.
+---
+
+<dialog class="lightbox" aria-label="Картинка крупно">
+  <img class="lightbox__img" alt="" decoding="async" />
+  <button type="button" class="lightbox__close" aria-label="Закрыть">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+      <path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="square" fill="none"></path>
+    </svg>
+  </button>
+</dialog>
+
+<style>
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(14, 14, 14, 0.97);
+    color: var(--white);
+    cursor: zoom-out;
+    opacity: 0;
+    transition: opacity 0.22s ease;
+  }
+  .lightbox::backdrop {
+    background: transparent;
+  }
+  .lightbox.is-open {
+    opacity: 1;
+  }
+  /* картинка вписывается в экран целиком и не растягивается больше своего размера */
+  .lightbox__img {
+    position: absolute;
+    inset: 64px 32px 32px;
+    margin: auto;
+    width: auto;
+    height: auto;
+    max-width: calc(100% - 64px);
+    max-height: calc(100% - 96px);
+    transform: scale(0.97);
+    transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .lightbox.is-open .lightbox__img {
+    transform: none;
+  }
+  .lightbox__close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    color: var(--white);
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .lightbox__close:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  @media (hover: hover) {
+    .lightbox__close:hover {
+      color: var(--accent);
+    }
+  }
+  .lightbox__close svg {
+    width: 24px;
+    height: 24px;
+  }
+  /* телефоны и планшеты показывают сайт шириной 1440 px в уменьшенном виде —
+     крестик делаем крупнее, чтобы на экране он был нормального размера */
+  @media (pointer: coarse) {
+    .lightbox__img {
+      inset: 150px 24px 24px;
+      max-width: calc(100% - 48px);
+      max-height: calc(100% - 174px);
+    }
+    .lightbox__close {
+      top: 16px;
+      right: 16px;
+      width: 120px;
+      height: 120px;
+    }
+    .lightbox__close svg {
+      width: 64px;
+      height: 64px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lightbox,
+    .lightbox__img {
+      transition: none;
+    }
+  }
+  /* пока картинка открыта, страница под ней не прокручивается и не сдвигается */
+  :global(html.lightbox-open) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.lightbox');
+  const img = dialog?.querySelector<HTMLImageElement>('.lightbox__img');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let token = 0;
+  let closing = 0;
+
+  function open(trigger: HTMLElement) {
+    if (!dialog || !img) return;
+    const pageImg = trigger.parentElement?.querySelector('img');
+    const full = trigger.dataset.full;
+    if (!full) return;
+    const t = ++token;
+    window.clearTimeout(closing);
+    // сразу — копия, которая уже загружена на странице; потом — оригинал
+    img.src = pageImg?.currentSrc || full;
+    img.alt = pageImg?.alt || '';
+    if (img.src !== new URL(full, location.href).href) {
+      const hi = new Image();
+      hi.src = full;
+      hi.decode()
+        .then(() => {
+          if (t === token && dialog.open) img.src = full;
+        })
+        .catch(() => {});
+    }
+    document.documentElement.classList.add('lightbox-open');
+    if (!dialog.open) dialog.showModal();
+    requestAnimationFrame(() => dialog.classList.add('is-open'));
+  }
+
+  function close() {
+    if (!dialog || !dialog.open) return;
+    token++;
+    dialog.classList.remove('is-open');
+    const done = () => {
+      dialog.close();
+      document.documentElement.classList.remove('lightbox-open');
+    };
+    if (reduce.matches) done();
+    else closing = window.setTimeout(done, 220);
+  }
+
+  document.addEventListener('click', (e) => {
+    const trigger = (e.target as Element | null)?.closest<HTMLElement>('.case-image__zoom');
+    if (trigger) open(trigger);
+  });
+  // крестик, клик по картинке или по фону — закрыть
+  dialog?.addEventListener('click', close);
+  // Esc: закрываем с той же плавностью
+  dialog?.addEventListener('cancel', (e) => {
+    e.preventDefault();
+    close();
+  });
+</script>

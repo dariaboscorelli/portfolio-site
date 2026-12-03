@@ -28,19 +28,38 @@ sections:
       карточки разложены на игровом столе. Winline встроен в обстановку: его
       логотип появляется на экране старого телевизора, на газете и на этикетке."
     media:
-      - type: image
-        src: /images/uploads/oldcast-01.jpg
-      - type: image
-        src: /images/uploads/oldcast-02.jpg
-      - type: image
-        src: /images/uploads/oldcast-03.jpg
+      - type: row
+        gap: 17
+        images:
+          - src: /images/uploads/oldcast-01-1.jpg
+          - src: /images/uploads/oldcast-01-2.jpg
+      - type: row
+        gap: 15
+        images:
+          - src: /images/uploads/oldcast-02-1.jpg
+          - src: /images/uploads/oldcast-02-2.jpg
+      - type: row
+        gap: 17
+        images:
+          - src: /images/uploads/oldcast-03-1.jpg
+          - src: /images/uploads/oldcast-03-2.jpg
       - type: image
         src: /images/uploads/oldcast-04.jpg
       - type: image
         src: /images/uploads/oldcast-05.jpg
       - type: image
         src: /images/uploads/oldcast-06.jpg
-      - type: image
-        src: /images/uploads/oldcast-07.jpg
-      - type: image
-        src: /images/uploads/oldcast-08.jpg
+      - type: row
+        gap: 16
+        images:
+          - src: /images/uploads/oldcast-07-1.jpg
+          - src: /images/uploads/oldcast-07-2.jpg
+          - src: /images/uploads/oldcast-07-3.jpg
+          - src: /images/uploads/oldcast-07-4.jpg
+      - type: row
+        gap: 16
+        images:
+          - src: /images/uploads/oldcast-08-1.jpg
+          - src: /images/uploads/oldcast-08-2.jpg
+          - src: /images/uploads/oldcast-08-3.jpg
+          - src: /images/uploads/oldcast-08-4.jpg

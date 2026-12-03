@@ -30,16 +30,34 @@ sections:
     media:
       - type: image
         src: /images/uploads/pari-tsar-gory-01.jpg
-      - type: image
-        src: /images/uploads/pari-tsar-gory-02.jpg
-      - type: image
-        src: /images/uploads/pari-tsar-gory-03.jpg
-      - type: image
-        src: /images/uploads/pari-tsar-gory-04.jpg
+      - type: row
+        gap: 17
+        images:
+          - src: /images/uploads/pari-tsar-gory-02-1.jpg
+          - src: /images/uploads/pari-tsar-gory-02-2.jpg
+          - src: /images/uploads/pari-tsar-gory-02-3.jpg
+          - src: /images/uploads/pari-tsar-gory-02-4.jpg
+      - type: row
+        gap: 14
+        images:
+          - src: /images/uploads/pari-tsar-gory-03-1.jpg
+          - src: /images/uploads/pari-tsar-gory-03-2.jpg
+      - type: row
+        gap: 16
+        images:
+          - src: /images/uploads/pari-tsar-gory-04-1.jpg
+          - src: /images/uploads/pari-tsar-gory-04-2.jpg
+          - src: /images/uploads/pari-tsar-gory-04-3.jpg
       - type: image
         src: /images/uploads/pari-tsar-gory-05.jpg
-      - type: image
-        src: /images/uploads/pari-tsar-gory-06.jpg
+      - type: row
+        gap: 18
+        images:
+          - src: /images/uploads/pari-tsar-gory-06-1.jpg
+          - src: /images/uploads/pari-tsar-gory-06-2.jpg
+          - src: /images/uploads/pari-tsar-gory-06-3.jpg
+          - src: /images/uploads/pari-tsar-gory-06-4.jpg
+          - src: /images/uploads/pari-tsar-gory-06-5.jpg
       - type: image
         src: /images/uploads/pari-tsar-gory-07.jpg
       - type: image

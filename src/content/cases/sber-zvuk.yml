@@ -26,14 +26,27 @@ sections:
     text: Все макеты выполнены качественно, строго по брендбуку Звука и с учётом
       всех пожеланий клиента.
     media:
-      - type: image
-        src: /images/uploads/sber-zvuk-01.jpg
-      - type: image
-        src: /images/uploads/sber-zvuk-02.jpg
-      - type: image
-        src: /images/uploads/sber-zvuk-03.jpg
-      - type: image
-        src: /images/uploads/sber-zvuk-04.jpg
+      - type: row
+        gap: 26
+        images:
+          - src: /images/uploads/sber-zvuk-01-1.jpg
+          - src: /images/uploads/sber-zvuk-01-2.jpg
+      - type: row
+        gap: 26
+        images:
+          - src: /images/uploads/sber-zvuk-02-1.jpg
+          - src: /images/uploads/sber-zvuk-02-2.jpg
+          - src: /images/uploads/sber-zvuk-02-3.jpg
+      - type: row
+        gap: 26
+        images:
+          - src: /images/uploads/sber-zvuk-03-1.jpg
+          - src: /images/uploads/sber-zvuk-03-2.jpg
+      - type: row
+        gap: 26
+        images:
+          - src: /images/uploads/sber-zvuk-04-1.jpg
+          - src: /images/uploads/sber-zvuk-04-2.jpg
   - label: ФАНФАКТ
     text: |-
       Была выполнена работа объёмом в 14 400 макетов за одну кампанию:

@@ -32,17 +32,31 @@ sections:
       по шагам. Так зритель успевает прочитать каждый элемент, а реклама
       выглядит частью контента.
     media:
-      - type: image
-        src: /images/uploads/winline-streamers-01.jpg
-      - type: image
-        src: /images/uploads/222.png
-      - type: image
-        src: /images/uploads/winline-streamers-02.jpg
+      - type: row
+        gap: 15
+        images:
+          - src: /images/uploads/winline-streamers-01-1.jpg
+          - src: /images/uploads/winline-streamers-01-2.jpg
+      - type: row
+        gap: 16
+        images:
+          - src: /images/uploads/winline-streamers-02-1.jpg
+          - src: /images/uploads/winline-streamers-02-2.jpg
       - type: image
         src: /images/uploads/winline-streamers-03.jpg
-      - type: image
-        src: /images/uploads/winline-streamers-04.jpg
+      - type: row
+        gap: 17
+        images:
+          - src: /images/uploads/winline-streamers-04-1.jpg
+          - src: /images/uploads/winline-streamers-04-2.jpg
+          - src: /images/uploads/winline-streamers-04-3.jpg
+          - src: /images/uploads/winline-streamers-04-4.jpg
       - type: video
         video: /images/uploads/рендер_6_web_960x340.mp4
-      - type: image
-        src: /images/uploads/winline-streamers-05.jpg
+      - type: row
+        gap: 15
+        images:
+          - src: /images/uploads/winline-streamers-05-1.jpg
+          - src: /images/uploads/winline-streamers-05-2.jpg
+          - src: /images/uploads/winline-streamers-05-3.jpg
+          - src: /images/uploads/winline-streamers-05-4.jpg

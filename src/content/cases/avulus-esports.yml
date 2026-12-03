@@ -25,9 +25,22 @@ sections:
     media:
       - type: image
         src: /images/uploads/avulus-esports-01.jpg
-      - type: image
-        src: /images/uploads/avulus-esports-02.jpg
-      - type: image
-        src: /images/uploads/avulus-esports-03.jpg
-      - type: image
-        src: /images/uploads/avulus-esports-04.jpg
+      - type: row
+        gap: 12
+        images:
+          - src: /images/uploads/avulus-esports-02-1.jpg
+          - src: /images/uploads/avulus-esports-02-2.jpg
+          - src: /images/uploads/avulus-esports-02-3.jpg
+          - src: /images/uploads/avulus-esports-02-4.jpg
+      - type: row
+        gap: 18
+        images:
+          - src: /images/uploads/avulus-esports-03-1.jpg
+          - src: /images/uploads/avulus-esports-03-2.jpg
+          - src: /images/uploads/avulus-esports-03-3.jpg
+      - type: row
+        gap: 20
+        images:
+          - src: /images/uploads/avulus-esports-04-1.jpg
+          - src: /images/uploads/avulus-esports-04-2.jpg
+          - src: /images/uploads/avulus-esports-04-3.jpg

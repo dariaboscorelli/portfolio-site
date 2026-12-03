@@ -16,7 +16,7 @@ lead: "Новый SMM-стиль и серия постов для CSFAIL: ан�
 client: CSFAIL
 role: Дизайнер
 tools: Figma, Photoshop, Nana Banana, Blender
-hero: /images/uploads/csfail_2.jpg
+hero: /images/uploads/csfail-hero.jpg
 sections:
   - label: ЗАДАЧА
     text: Обновить визуальный стиль соцсетей CSFAIL. Посты должны стать ярче и
@@ -28,11 +28,27 @@ sections:
       от киберспорта до футбола, а посты остаются узнаваемыми: тот же логотип,
       та же типографика и одинаковая подача оффера."
     media:
-      - type: image
-        src: /images/uploads/csfail-01.jpg
-      - type: image
-        src: /images/uploads/csfail-02.jpg
-      - type: image
-        src: /images/uploads/csfail-03.jpg
-      - type: image
-        src: /images/uploads/csfail-04.jpg
+      - type: row
+        gap: 15
+        images:
+          - src: /images/uploads/csfail-01-1.jpg
+          - src: /images/uploads/csfail-01-2.jpg
+          - src: /images/uploads/csfail-01-3.jpg
+      - type: row
+        gap: 20
+        images:
+          - src: /images/uploads/csfail-02-1.jpg
+          - src: /images/uploads/csfail-02-2.jpg
+          - src: /images/uploads/csfail-02-3.jpg
+      - type: row
+        gap: 18
+        images:
+          - src: /images/uploads/csfail-03-1.jpg
+          - src: /images/uploads/csfail-03-2.jpg
+          - src: /images/uploads/csfail-03-3.jpg
+      - type: row
+        gap: 16
+        images:
+          - src: /images/uploads/csfail-04-1.jpg
+          - src: /images/uploads/csfail-04-2.jpg
+          - src: /images/uploads/csfail-04-3.jpg

@@ -28,10 +28,17 @@ sections:
       показывает масштаб и подтверждает опыт работы."
     media:
       - type: image
-        src: /images/uploads/event1.jpg
+        src: /images/uploads/event-group-01.jpg
+      - type: row
+        gap: 16
+        images:
+          - src: /images/uploads/event-group-02-1.jpg
+          - src: /images/uploads/event-group-02-2.jpg
       - type: image
-        src: /images/uploads/event_344.jpg
-      - type: image
-        src: /images/uploads/event3.jpg
-      - type: image
-        src: /images/uploads/event4.jpg
+        src: /images/uploads/event-group-03.jpg
+      - type: row
+        gap: 16
+        images:
+          - src: /images/uploads/event-group-04-1.jpg
+          - src: /images/uploads/event-group-04-2.jpg
+          - src: /images/uploads/event-group-04-3.jpg

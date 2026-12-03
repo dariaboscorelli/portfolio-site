@@ -26,13 +26,28 @@ sections:
       баннеров. Главное в каждом макете - сам автомобиль, а модель, предложение
       и контакты салона видны с первого взгляда.
     media:
-      - type: image
-        src: /images/uploads/okko-zvuk-01.jpg
-      - type: image
-        src: /images/uploads/okko-zvuk-02.jpg
-      - type: image
-        src: /images/uploads/okko-zvuk-03.jpg
-      - type: image
-        src: /images/uploads/okko-zvuk-04.jpg
-      - type: image
-        src: /images/uploads/okko-zvuk-05.jpg
+      - type: row
+        gap: 27
+        images:
+          - src: /images/uploads/okko-zvuk-01-1.jpg
+          - src: /images/uploads/okko-zvuk-01-2.jpg
+      - type: row
+        gap: 26
+        images:
+          - src: /images/uploads/okko-zvuk-02-1.jpg
+          - src: /images/uploads/okko-zvuk-02-2.jpg
+      - type: row
+        gap: 26
+        images:
+          - src: /images/uploads/okko-zvuk-03-1.jpg
+          - src: /images/uploads/okko-zvuk-03-2.jpg
+      - type: row
+        gap: 26
+        images:
+          - src: /images/uploads/okko-zvuk-04-1.jpg
+          - src: /images/uploads/okko-zvuk-04-2.jpg
+      - type: row
+        gap: 26
+        images:
+          - src: /images/uploads/okko-zvuk-05-1.jpg
+          - src: /images/uploads/okko-zvuk-05-2.jpg

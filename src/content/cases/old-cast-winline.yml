@@ -27,6 +27,9 @@ sections:
       быстро узнает бренд."
     media:
       - type: image
-        src: /images/uploads/treska.png
-      - type: image
-        src: /images/uploads/frame-7.png
+        src: /images/uploads/old-cast-winline-01.jpg
+      - type: row
+        gap: 20
+        images:
+          - src: /images/uploads/old-cast-winline-02-1.jpg
+          - src: /images/uploads/old-cast-winline-02-2.jpg

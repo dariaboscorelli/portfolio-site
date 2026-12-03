@@ -37,21 +37,38 @@ sections:
     media:
       - type: image
         src: /images/uploads/betboom-streamers-battle-01.jpg
-      - type: image
-        src: /images/uploads/betboom-streamers-battle-02.jpg
+      - type: row
+        gap: 26
+        images:
+          - src: /images/uploads/betboom-streamers-battle-02-1.jpg
+          - src: /images/uploads/betboom-streamers-battle-02-2.jpg
       - type: image
         video: /images/uploads/desktop-2026.12.01-21.32.38.06.dvr-trim.mp4
-      - type: image
-        src: /images/uploads/betboom-streamers-battle-03.jpg
+      - type: row
+        gap: 26
+        images:
+          - src: /images/uploads/betboom-streamers-battle-03-1.jpg
+          - src: /images/uploads/betboom-streamers-battle-03-2.jpg
       - type: image
         video: /images/uploads/desktop-2026.12.01-21.29.45.05.dvr-trim_web.mp4
-      - type: image
-        src: /images/uploads/betboom-streamers-battle-04.jpg
+      - type: row
+        gap: 26
+        images:
+          - src: /images/uploads/betboom-streamers-battle-04-1.jpg
+          - src: /images/uploads/betboom-streamers-battle-04-2.jpg
       - type: image
         src: /images/uploads/betboom-streamers-battle-05.jpg
       - type: video
         video: /images/uploads/desktop-2026.12.01-21.25.23.3303.dvr-trim_web.mp4
-      - type: image
-        src: /images/uploads/betboom-streamers-battle-06.jpg
-      - type: image
-        src: /images/uploads/betboom-streamers-battle-07.jpg
+      - type: row
+        gap: 26
+        images:
+          - src: /images/uploads/betboom-streamers-battle-06-1.jpg
+          - src: /images/uploads/betboom-streamers-battle-06-2.jpg
+          - src: /images/uploads/betboom-streamers-battle-06-3.jpg
+      - type: row
+        gap: 26
+        images:
+          - src: /images/uploads/betboom-streamers-battle-07-1.jpg
+          - src: /images/uploads/betboom-streamers-battle-07-2.jpg
+          - src: /images/uploads/betboom-streamers-battle-07-3.jpg

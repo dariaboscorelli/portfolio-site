@@ -26,11 +26,17 @@ sections:
     media:
       - type: image
         src: /images/uploads/dota-wtf-01.jpg
-      - type: image
-        src: /images/uploads/dota-wtf-02.jpg
+      - type: row
+        gap: 26
+        images:
+          - src: /images/uploads/dota-wtf-02-1.jpg
+          - src: /images/uploads/dota-wtf-02-2.jpg
       - type: image
         src: /images/uploads/dota-wtf-03.jpg
-      - type: image
-        src: /images/uploads/dota-wtf-04.jpg
+      - type: row
+        gap: 26
+        images:
+          - src: /images/uploads/dota-wtf-04-1.jpg
+          - src: /images/uploads/dota-wtf-04-2.jpg
       - type: image
         src: /images/uploads/dota-wtf-05.jpg

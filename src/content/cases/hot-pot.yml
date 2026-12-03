@@ -32,12 +32,18 @@ sections:
     width: ""
     media:
       - type: image
-        src: /images/uploads/dush_1.png
+        src: /images/uploads/hot-pot-01.jpg
+      - type: row
+        gap: 20
+        images:
+          - src: /images/uploads/hot-pot-02-1.jpg
+          - src: /images/uploads/hot-pot-02-2.jpg
       - type: image
-        src: /images/uploads/frame-8.png
+        src: /images/uploads/hot-pot-03.jpg
+      - type: row
+        gap: 20
+        images:
+          - src: /images/uploads/hot-pot-04-1.jpg
+          - src: /images/uploads/hot-pot-04-2.jpg
       - type: image
-        src: /images/uploads/hud-в-игре-—-крупно-1.png
-      - type: image
-        src: /images/uploads/frame-776756.png
-      - type: image
-        src: /images/uploads/hud-в-игре-—-крупно-2.png
+        src: /images/uploads/hot-pot-05.jpg

@@ -23,15 +23,27 @@ sections:
     text: Обложки сделаны для статей и гайдов BLIX. Цвет и главный объект меняются
       под тему, от синего ножа до неоново-розового оружия.
     media:
-      - type: image
-        src: /images/uploads/blix-gg-01.jpg
-      - type: image
-        src: /images/uploads/blix-gg-02.jpg
+      - type: row
+        gap: 26
+        images:
+          - src: /images/uploads/blix-gg-01-1.jpg
+          - src: /images/uploads/blix-gg-01-2.jpg
+      - type: row
+        gap: 26
+        images:
+          - src: /images/uploads/blix-gg-02-1.jpg
+          - src: /images/uploads/blix-gg-02-2.jpg
       - type: image
         src: /images/uploads/blix-gg-03.jpg
-      - type: image
-        src: /images/uploads/blix-gg-04.jpg
+      - type: row
+        gap: 26
+        images:
+          - src: /images/uploads/blix-gg-04-1.jpg
+          - src: /images/uploads/blix-gg-04-2.jpg
       - type: image
         src: /images/uploads/blix-gg-05.jpg
-      - type: image
-        src: /images/uploads/blix-gg-06.jpg
+      - type: row
+        gap: 26
+        images:
+          - src: /images/uploads/blix-gg-06-1.jpg
+          - src: /images/uploads/blix-gg-06-2.jpg

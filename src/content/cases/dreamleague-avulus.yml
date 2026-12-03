@@ -27,9 +27,18 @@ sections:
 
       и промо-серии помогли запустить новые акции и объяснить подписчикам их условия без лишних вопросов.
     media:
-      - type: image
-        src: /images/uploads/dreamleague-avulus-01.jpg
-      - type: image
-        src: /images/uploads/dreamleague-avulus-02.jpg
-      - type: image
-        src: /images/uploads/dreamleague-avulus-03.jpg
+      - type: row
+        gap: 24
+        images:
+          - src: /images/uploads/dreamleague-avulus-01-1.jpg
+          - src: /images/uploads/dreamleague-avulus-01-2.jpg
+      - type: row
+        gap: 24
+        images:
+          - src: /images/uploads/dreamleague-avulus-02-1.jpg
+          - src: /images/uploads/dreamleague-avulus-02-2.jpg
+      - type: row
+        gap: 24
+        images:
+          - src: /images/uploads/dreamleague-avulus-03-1.jpg
+          - src: /images/uploads/dreamleague-avulus-03-2.jpg

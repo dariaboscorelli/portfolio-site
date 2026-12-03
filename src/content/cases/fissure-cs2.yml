@@ -46,11 +46,19 @@ sections:
         images:
           - video: /images/uploads/полоса_загрузки-trim_web.mp4
             src: ""
-          - src: /images/uploads/fpg-grid-2.webp
-      - type: image
-        src: /images/uploads/fpg-characters.webp
-      - type: image
-        src: /images/uploads/fissure-cs2-decider.jpg
+          - src: /images/uploads/fissure-cs2-01.jpg
+      - type: row
+        gap: 16
+        images:
+          - src: /images/uploads/fissure-cs2-02-1.jpg
+          - src: /images/uploads/fissure-cs2-02-2.jpg
+          - src: /images/uploads/fissure-cs2-02-3.jpg
+      - type: row
+        gap: 12
+        images:
+          - src: /images/uploads/fissure-cs2-03-1.jpg
+          - src: /images/uploads/fissure-cs2-03-2.jpg
+          - src: /images/uploads/fissure-cs2-03-3.jpg
       - type: row
         gap: 16
         images:
