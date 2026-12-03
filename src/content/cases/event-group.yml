@@ -4,8 +4,9 @@ tag: ПРЕЗЕНТАЦИЯ
 category: presentations
 summary: Коммерческое предложение для SPB Event Group - компании, которая
   обеспечивает технику и безопасность на крупных городских мероприятиях.
-order: 12
+order: 14
 showOnHome: true
+cover: /images/uploads/event-group-cover.jpg
 coverVideo: /images/uploads/even4ttt_web.mp4
 coverHeight: 400
 lead: Коммерческое предложение для SPB Event Group - компании, которая

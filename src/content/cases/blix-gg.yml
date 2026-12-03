@@ -6,7 +6,8 @@ summary: "Обложки для статей и гайдов BLIX об игра�
   новинки."
 order: 16
 showOnHome: true
-coverHeight: 400
+cover: /images/uploads/blix-gg-cover.jpg
+coverHeight: 520
 lead: |-
   Обложки для статей и гайдов BLIX
   об играх: CS2, Overwatch 2 и игровые новинки.
