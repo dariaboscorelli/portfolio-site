@@ -140,7 +140,13 @@ img {
 }
 
 /* ---------- Кнопки ---------- */
+/* Цвета кнопки: --btn-bg — фон, --btn-ink — текст; при наведении фон становится --btn-fill,
+   текст — --btn-ink-on-fill. */
 .btn {
+  --btn-bg: transparent;
+  --btn-ink: var(--text);
+  --btn-fill: var(--accent);
+  --btn-ink-on-fill: var(--dark);
   display: inline-flex;
   align-items: flex-start;
   padding: 12px 20px;
@@ -150,14 +156,71 @@ img {
   line-height: 20px;
   white-space: nowrap;
   flex-shrink: 0;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
 }
+/* красная кнопка заливается светлым, текст остаётся тёмным */
 .btn--primary {
-  background: var(--accent);
-  color: var(--dark);
+  --btn-bg: var(--accent);
+  --btn-ink: var(--dark);
+  --btn-fill: var(--text);
+  --btn-ink-on-fill: var(--dark);
 }
+/* кнопка-рамка заливается красным, текст становится тёмным — как у красной кнопки */
 .btn--outline {
   border: 1px solid var(--accent);
-  color: var(--text);
+}
+/* «Магнит»: когда курсор подходит к кнопке, она тянется к нему, а надпись внутри — ещё чуть сильнее;
+   курсор ушёл — кнопка с лёгкой пружинкой возвращается на место. Сдвиг задаёт scripts/magnet.ts
+   (класс is-near — курсор рядом). Пока курсор рядом, кнопка меняет цвет.
+   Только для устройств с мышью; если в системе включено «уменьшить движение» — только смена цвета. */
+.btn__in {
+  display: inline-block;
+}
+@media (hover: hover) {
+  .btn,
+  .btn__in {
+    transition:
+      transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+      background-color 0.25s,
+      color 0.25s;
+  }
+  /* пока кнопка тянется за курсором — сдвиг быстрый и без пружинки */
+  .btn.is-near,
+  .btn.is-near .btn__in {
+    transition:
+      transform 0.15s ease-out,
+      background-color 0.25s,
+      color 0.25s;
+  }
+  .btn:hover,
+  .btn:focus-visible,
+  .btn.is-near {
+    background-color: var(--btn-fill);
+    color: var(--btn-ink-on-fill);
+  }
+}
+
+/* ---------- Заливка текста при наведении ---------- */
+/* Как у названия кейса в плитке: буквы слева направо заливаются фирменным красным.
+   .fill-text — текст, который заливается; срабатывает при наведении на сам текст
+   или на ссылку/кнопку с классом .fill-host, внутри которой он стоит.
+   Исходный цвет текста берётся из его обычного color; цвет заливки можно сменить через --fill. */
+@media (hover: hover) {
+  .fill-text {
+    background: linear-gradient(90deg, var(--fill, var(--accent)) 50%, currentColor 50%) 100% 0 / 200% 100%
+      no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: background-position 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .fill-text:hover,
+  .fill-text:focus-visible,
+  .fill-host:hover .fill-text,
+  .fill-host:focus-visible .fill-text {
+    background-position: 0 0;
+  }
 }
 
 /* ---------- Раскладка страниц с левой колонкой ---------- */

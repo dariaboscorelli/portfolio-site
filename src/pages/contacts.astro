@@ -14,21 +14,21 @@ import site from '../data/site.json';
         <div class="contacts__row">
           <p class="contacts__label">ПОЧТА</p>
           <p class="contacts__value">{site.email}</p>
-          <button type="button" class="contacts__action" data-copy={site.email}>
+          <button type="button" class="contacts__action fill-text" data-copy={site.email}>
             Скопировать
           </button>
         </div>
         <div class="contacts__row">
           <p class="contacts__label">TELEGRAM</p>
           <p class="contacts__value">@{site.telegram}</p>
-          <a class="contacts__action" href={`https://t.me/${site.telegram}`} target="_blank" rel="noopener">
+          <a class="contacts__action fill-text" href={`https://t.me/${site.telegram}`} target="_blank" rel="noopener">
             Открыть ↗
           </a>
         </div>
         <div class="contacts__row">
           <p class="contacts__label">РЕЗЮМЕ</p>
           <p class="contacts__value">{site.resumeNote}</p>
-          <a class="contacts__action" href={u(site.resume)} download>
+          <a class="contacts__action fill-text" href={u(site.resume)} download>
             Скачать ↓
           </a>
         </div>

@@ -42,12 +42,12 @@ const filters = [
             <li>
               <button
                 type="button"
-                class:list={['filter__item', { 'is-active': i === 0 }]}
+                class:list={['filter__item', 'fill-host', { 'is-active': i === 0 }]}
                 data-filter={f.id}
                 aria-pressed={i === 0 ? 'true' : 'false'}
               >
-                <span class="filter__title">{f.title}</span>
-                <span class="filter__count">{pad2(f.count)}</span>
+                <span class="filter__title fill-text">{f.title}</span>
+                <span class="filter__count fill-text">{pad2(f.count)}</span>
               </button>
             </li>
           ))
@@ -124,14 +124,10 @@ const filters = [
     font-size: 14px;
     color: var(--muted);
   }
-  /* при наведении текст пункта (кроме выбранного) становится фирменным розовым — сразу, без перехода */
-  .filter__item:not(.is-active):hover .filter__title,
-  .filter__item:not(.is-active):hover .filter__count,
-  .filter__item:not(.is-active):focus-visible .filter__title,
-  .filter__item:not(.is-active):focus-visible .filter__count {
-    color: var(--accent);
-  }
+  /* при наведении текст пункта плавно заливается красным (классы fill-host / fill-text, см. global.css);
+     у выбранного пункта фон уже красный, поэтому его текст «заливается» своим же тёмным — без изменений */
   .filter__item.is-active {
+    --fill: currentColor;
     background: var(--accent-2);
     border-radius: 0;
   }

@@ -6,20 +6,20 @@ import site from '../data/site.json';
   <div class="footer__top">
     <p class="footer__title">Давайте работать<br />вместе</p>
     <div class="footer__contacts">
-      <a href={`mailto:${site.email}`}>{site.email}</a>
-      <a href={`https://t.me/${site.telegram}`} target="_blank" rel="noopener">Telegram ↗</a>
+      <a class="fill-text" href={`mailto:${site.email}`}>{site.email}</a>
+      <a class="fill-text" href={`https://t.me/${site.telegram}`} target="_blank" rel="noopener">Telegram ↗</a>
       {
         site.behance ? (
-          <a href={site.behance} target="_blank" rel="noopener">Behance ↗</a>
+          <a class="fill-text" href={site.behance} target="_blank" rel="noopener">Behance ↗</a>
         ) : (
-          <span>Behance ↗</span>
+          <span class="fill-text">Behance ↗</span>
         )
       }
     </div>
   </div>
   <div class="footer__bottom">
     <p class="footer__copy">© {site.year} dariaboscorelli</p>
-    <a class="footer__up" href="#top">Наверх ↑</a>
+    <a class="footer__up fill-text" href="#top">Наверх ↑</a>
   </div>
 </footer>
 
@@ -69,11 +69,5 @@ import site from '../data/site.json';
   .footer__up {
     font-family: var(--font-sans);
   }
-  /* почта, Telegram, Behance и «Наверх» при наведении — фирменный розовый, сразу, без перехода */
-  .footer__contacts > *:hover,
-  .footer__contacts > a:focus-visible,
-  .footer__up:hover,
-  .footer__up:focus-visible {
-    color: var(--accent);
-  }
+  /* почта, Telegram, Behance и «Наверх» при наведении плавно заливаются красным (класс fill-text, см. global.css) */
 </style>
