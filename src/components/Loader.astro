@@ -1,23 +1,43 @@
 ---
-// Экран загрузки. Показывается один раз — при первом заходе на сайт в этой вкладке браузера
-// (включает его скрипт в <head> в Base.astro). Посмотреть ещё раз: добавить к адресу ?loader
+// Экран загрузки — по раскадровке:
+// 1) вспышка: красный экран, огромные тёмные «ДАРЬЯ» и «ЖУК»;
+// 2) слова становятся красными на тёмном фоне и со шлейфом съезжаются в одну строку;
+// 3) вокруг имени появляются курсоры, как у соавторов в Figma: «Геймер», «Дизайнер», «Друг» — и чуть двигаются;
+// 4) курсоры уходят, слова расходятся в стороны и пролетают «мимо камеры», открывая сайт.
+// Показывается один раз — при первом открытии сайта во вкладке (включает его скрипт в <head> в Base.astro).
+// Посмотреть ещё раз: добавить к адресу ?loader
+// Все движения — только transform и opacity (их считает видеокарта), поэтому анимация плавная
+// и не тормозит, даже пока грузится сайт.
 import site from '../data/site.json';
 
-// направления работы — быстро сменяют друг друга, пока грузится сайт; в конце — имя
-const WORDS = ['Айдентика', 'Упаковка', 'Реклама', 'SMM', 'Трансляции', 'HUD'];
+const [first, ...rest] = site.name.split(' ');
+const last = rest.join(' ');
+// курсоры-«соавторы»: подпись и цвет
+const CURSORS = [
+  { key: 'a', label: 'Геймер', color: '#2f7df6' },
+  { key: 'b', label: 'Дизайнер', color: '#17a957' },
+  { key: 'c', label: 'Друг', color: '#df3fbd' },
+];
 ---
 
-<div class="loader" aria-hidden="true" data-words={JSON.stringify(WORDS)} data-name={site.name}>
-  <div class="loader__row">
-    <span>{site.home.eyebrow}</span>
-    <span>{site.home.title}</span>
+<div class="loader" aria-hidden="true">
+  <div class="loader__flash"></div>
+  <div class="loader__name">
+    <span class="lw lw--a"><span class="lw__ghost">{first}</span><span class="lw__main">{first}</span></span>
+    <span class="lw lw--b"><span class="lw__ghost">{last}</span><span class="lw__main">{last}</span></span>
+    {
+      CURSORS.map((c) => (
+        <span class:list={['lc', `lc--${c.key}`]} style={`--c: ${c.color}`}>
+          <span class="lc__in">
+            <svg class="lc__arrow" viewBox="0 0 16 18" aria-hidden="true">
+              <path d="M2 1.5v13.2l3.6-3.3 2.4 5.2 2.6-1.2-2.4-5.1 4.9-.4z" />
+            </svg>
+            <span class="lc__tag">{c.label}</span>
+          </span>
+        </span>
+      ))
+    }
   </div>
-  <p class="loader__word"></p>
-  <div class="loader__row">
-    <span>Загрузка</span>
-    <span class="loader__count">000</span>
-  </div>
-  <span class="loader__bar"></span>
 </div>
 
 <style>
@@ -31,71 +51,114 @@ const WORDS = ['Айдентика', 'Упаковка', 'Реклама', 'SMM'
     position: fixed;
     inset: 0;
     z-index: 1000;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 24px 40px 40px;
+    display: grid;
+    place-items: center;
     background: var(--bg);
-    text-transform: uppercase;
+    overflow: hidden;
   }
-  .loader__row {
+  /* красная вспышка в самом начале */
+  .loader__flash {
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    opacity: 0;
+  }
+  .loader__name {
+    position: relative;
     display: flex;
-    justify-content: space-between;
-    font-weight: 500;
-    font-size: 16px;
-    line-height: normal;
-    color: var(--muted);
-    white-space: nowrap;
-  }
-  .loader__count {
-    color: var(--text);
-  }
-  .loader__word {
+    gap: 0.2em;
     font-family: var(--font-display);
     font-weight: 900;
-    font-size: 210px;
-    line-height: 0.9;
-    letter-spacing: 2px;
-    text-align: center;
+    font-size: clamp(110px, 14vw, 380px);
+    line-height: 0.82;
+    text-transform: uppercase;
     white-space: nowrap;
-    color: var(--text);
-    /* слово появляется, когда загрузился шрифт Druk, — без подмены шрифта на глазах */
+    /* до загрузки шрифта ничего не видно — без подмены шрифта на глазах */
     visibility: hidden;
   }
-  .loader.is-ready .loader__word {
+  .loader.is-ready .loader__name {
     visibility: visible;
   }
-  .loader__word.is-name {
+  .lw {
+    position: relative;
+    display: inline-block;
+  }
+  .lw__main,
+  .lw__ghost {
+    display: block;
+    will-change: transform;
+  }
+  /* слова растут от внутренних краёв: «ДАРЬЯ» — влево от своего правого края, «ЖУК» — вправо от левого,
+     поэтому в движении они не наезжают друг на друга, а в конце огромными пролетают «Я» и «Ж» */
+  .lw--a .lw__main,
+  .lw--a .lw__ghost {
+    transform-origin: 100% 50%;
+  }
+  .lw--b .lw__main,
+  .lw--b .lw__ghost {
+    transform-origin: 0% 50%;
+  }
+  .lw__main {
+    position: relative;
     color: var(--accent);
   }
-  /* красная полоса внизу — заполняется рывками, по 10 % */
-  .loader__bar {
+  /* «шлейф»: тёмно-красная копия слова чуть отстаёт в движении, а в покое прячется под словом */
+  .lw__ghost {
     position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: 4px;
-    background: var(--accent);
-    transform-origin: left;
-    transform: scaleX(0);
+    inset: 0;
+    color: #6f1424;
   }
-  /* вспышка перед уходом: экран на мгновение становится красным */
-  .loader.is-flash {
-    background: var(--accent);
+
+  /* курсоры-«соавторы», как в Figma: стрелка и цветная подпись. Размер — от размера имени */
+  .lc {
+    position: absolute;
+    font-size: 0.085em;
+    opacity: 0;
+    will-change: transform, opacity;
   }
-  .loader.is-flash .loader__row,
-  .loader.is-flash .loader__count,
-  .loader.is-flash .loader__word {
-    color: var(--dark);
+  .lc__in {
+    position: relative;
+    display: block;
+    will-change: transform;
   }
-  /* уход: экран срезается снизу вверх ступеньками, без плавности */
-  .loader.is-out {
-    animation: loader-out 0.36s steps(6, end) forwards;
+  .lc__arrow {
+    position: absolute;
+    left: -0.15em;
+    top: -0.15em;
+    width: 0.95em;
+    height: 1.07em;
+    fill: #121212;
+    stroke: #f2f2f2;
+    stroke-width: 1.4;
+    stroke-linejoin: round;
   }
-  @keyframes loader-out {
-    to {
-      clip-path: inset(0 0 100% 0);
-    }
+  .lc__tag {
+    position: absolute;
+    left: 0.7em;
+    top: 0.8em;
+    padding: 0.35em 0.85em 0.4em;
+    border-radius: 999px;
+    background: var(--c);
+    color: #fff;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: nowrap;
+  }
+  /* где стоят курсоры относительно имени (как в раскадровке) */
+  .lc--a {
+    left: 3%;
+    top: 7%;
+  }
+  .lc--b {
+    left: 47%;
+    top: 88%;
+  }
+  .lc--c {
+    left: 99%;
+    top: 22%;
   }
 </style>
 
@@ -104,28 +167,30 @@ const WORDS = ['Айдентика', 'Упаковка', 'Реклама', 'SMM'
   const loader = document.querySelector<HTMLElement>('.loader');
 
   if (loader && root.classList.contains('is-loading')) {
-    const word = loader.querySelector<HTMLElement>('.loader__word')!;
-    const count = loader.querySelector<HTMLElement>('.loader__count')!;
-    const bar = loader.querySelector<HTMLElement>('.loader__bar')!;
-    const words: string[] = JSON.parse(loader.dataset.words ?? '[]');
-    const name = loader.dataset.name ?? '';
+    const q = <T extends Element>(s: string) => loader.querySelector<T>(s)!;
+    const flash = q<HTMLElement>('.loader__flash');
+    const aMain = q<HTMLElement>('.lw--a .lw__main');
+    const aGhost = q<HTMLElement>('.lw--a .lw__ghost');
+    const bMain = q<HTMLElement>('.lw--b .lw__main');
+    const bGhost = q<HTMLElement>('.lw--b .lw__ghost');
+    const cursors = [q<HTMLElement>('.lc--a'), q<HTMLElement>('.lc--b'), q<HTMLElement>('.lc--c')];
 
-    const STEP = 170; // мс — сколько стоит каждое слово
-    const GLITCH = 60; // мс — в начале каждого слова вместо букв случайные символы
-    const RUN = words.length * STEP; // за это время счётчик доходит до 100
-    const HOLD = 420; // мс — сколько стоит имя
-    const FLASH = 90; // мс — красная вспышка
-    const MAX_WAIT = 3000; // дольше этого сайт не ждём, даже если что-то ещё грузится
-    const CHARS = 'АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЭЮЯ#%&*/<>01';
+    const STEP = 150; // мс — каждая из двух «цветных» вспышек в начале
+    const FLASH = STEP * 2; // светлая + красная
+    const IN = 1100; // мс — от первой вспышки до момента, когда слова встали в строку
+    const GHOST_LAG = 70; // мс — насколько шлейф отстаёт от слова
+    const MIN_HOLD = 2300; // мс от начала — раньше этого не уходим
+    const MAX_HOLD = 2800; // мс от начала — дольше не ждём, даже если сайт ещё грузится (всего ≈ 3,5 с)
+    const PALE = '#f3e3dc'; // светлый фон первой вспышки
+    const INK = '#141414'; // тёмные буквы на светлом фоне
+    const LIGHT = '#f2f2f2'; // светлые буквы на красном фоне
+    const OUT = 1150; // мс — уход: имя и фамилия плавно расходятся в стороны
+    // мягкое торможение без рывка в начале — слова видно на всём пути, как в раскадровке
+    const IN_EASE = 'cubic-bezier(0.45, 0.6, 0.35, 1)';
+    const SMOOTH = 'cubic-bezier(0.65, 0, 0.35, 1)';
+    const ACCENT = getComputedStyle(root).getPropertyValue('--accent').trim() || '#f2334f';
 
     const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
-    const scramble = (s: string, keep = 0) =>
-      [...s].map((ch, i) => (i < keep || ch === ' ' ? ch : CHARS[(Math.random() * CHARS.length) | 0])).join('');
-    const setProgress = (p: number) => {
-      count.textContent = String(Math.round(p * 100)).padStart(3, '0');
-      bar.style.transform = `scaleX(${Math.floor(p * 10) / 10})`;
-    };
-
     let pageLoaded = document.readyState === 'complete';
     addEventListener('load', () => (pageLoaded = true), { once: true });
 
@@ -134,60 +199,130 @@ const WORDS = ['Айдентика', 'Упаковка', 'Реклама', 'SMM'
       loader.remove();
     };
 
-    // имя: буквы собираются из случайных символов слева направо, потом вспышка и уход
-    const outro = async () => {
-      word.classList.add('is-name');
-      setProgress(1);
-      const start = performance.now();
-      await new Promise<void>((done) => {
-        const frame = (now: number) => {
-          const keep = Math.floor((now - start) / 30);
-          word.textContent = scramble(name, keep);
-          if (keep < name.length) requestAnimationFrame(frame);
-          else done();
-        };
-        requestAnimationFrame(frame);
-      });
-      word.textContent = name;
-      await wait(HOLD);
-      loader.classList.add('is-flash');
-      await wait(FLASH);
-      loader.classList.remove('is-flash');
-      loader.classList.add('is-out');
-      loader.addEventListener('animationend', finish, { once: true });
+    // Начало, как в референсе: «камера» вплотную у огромных букв, фон дважды резко меняет цвет —
+    // светлый с тёмными буквами → красный со светлыми, — потом фон тёмный, а слова отъезжают,
+    // съезжаются в строку и выпрямляются из лёгкого наклона.
+    // path — положение слова на светлой вспышке, на красной и в начале тёмной части
+    const enter = (main: HTMLElement, ghost: HTMLElement, path: [string, string, string]) => {
+      const s = STEP / IN;
+      const frames = [
+        { transform: path[0], offset: 0, easing: 'linear' },
+        { transform: path[1], offset: s, easing: 'linear' },
+        { transform: path[2], offset: 2 * s, easing: IN_EASE },
+        { transform: 'translate(0, 0) scale(1) rotate(0deg)', offset: 1 },
+      ];
+      main.animate(frames, { duration: IN, fill: 'both' });
+      ghost.animate(frames, { duration: IN, delay: GHOST_LAG, fill: 'both' });
+      // цвет букв: тёмные на светлом → светлые на красном → красные на тёмном; шлейф только в тёмной части
+      main.animate(
+        [
+          { color: INK, easing: 'steps(1, end)' },
+          { color: LIGHT, offset: 0.5, easing: 'steps(1, end)' },
+          { color: ACCENT },
+        ],
+        { duration: FLASH, fill: 'both' },
+      );
+      ghost.animate([{ opacity: 0 }, { opacity: 1 }], { duration: FLASH, easing: 'steps(1, end)', fill: 'both' });
+    };
+    // уход: имя и фамилия плавно и параллельно расходятся в стороны — «ДАРЬЯ» влево, «ЖУК» вправо —
+    // и уезжают за края экрана, без увеличения; шлейф тянется следом
+    const leave = (main: HTMLElement, ghost: HTMLElement, dir: 1 | -1) => {
+      const frames = [{ transform: 'translate(0, 0)' }, { transform: `translate(${dir * 70}vw, 0)` }];
+      main.animate(frames, { duration: OUT, easing: SMOOTH, fill: 'forwards' });
+      ghost.animate(frames, { duration: OUT, delay: GHOST_LAG, easing: SMOOTH, fill: 'forwards' });
     };
 
+    // курсор «заходит» с края, потом слегка «живёт» (как будто кто-то двигает мышь), потом уходит
+    // откуда заходит и куда уходит каждый курсор (в em — от размера подписи)
+    const ENTER_FROM = ['translate(-14em, -9em)', 'translate(2em, 12em)', 'translate(15em, -7em)'];
+    const DRIFT = [
+      ['translate(0, 0)', 'translate(0.35em, -0.25em)', 'translate(-0.15em, 0.2em)', 'translate(0, 0)'],
+      ['translate(0, 0)', 'translate(-0.3em, 0.15em)', 'translate(0.25em, -0.2em)', 'translate(0, 0)'],
+      ['translate(0, 0)', 'translate(0.2em, 0.3em)', 'translate(-0.3em, -0.1em)', 'translate(0, 0)'],
+    ];
+    const cursorIn = (el: HTMLElement, i: number, delay: number) => {
+      el.animate(
+        [
+          { transform: ENTER_FROM[i], opacity: 0 },
+          { transform: 'translate(0, 0)', opacity: 1 },
+        ],
+        { duration: 650, delay, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' },
+      );
+      el.querySelector<HTMLElement>('.lc__in')!.animate(
+        DRIFT[i].map((transform) => ({ transform })),
+        { duration: 1700 + i * 230, delay: delay + 500, iterations: Infinity, easing: 'ease-in-out' },
+      );
+    };
+    const cursorOut = (el: HTMLElement, i: number) =>
+      el.animate(
+        [
+          { transform: 'translate(0, 0)', opacity: 1 },
+          { transform: ENTER_FROM[i], opacity: 0 },
+        ],
+        { duration: 420, delay: i * 50, easing: 'cubic-bezier(0.55, 0, 1, 0.45)', fill: 'forwards' },
+      );
+
     (async () => {
-      // ждём шрифт Druk, но не дольше 0,8 секунды (и не застреваем, если он не загрузился)
+      // ждём шрифт Druk, но не дольше 0,8 секунды
       await Promise.race([document.fonts.load('900 100px "Druk Cyr"').catch(() => {}), wait(800)]);
+      loader.classList.add('is-ready');
 
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        // если в системе включено «уменьшить движение» — только имя, без смены слов и вспышки
-        word.textContent = name;
-        word.classList.add('is-name');
-        loader.classList.add('is-ready');
-        setProgress(1);
-        await wait(600);
+        // «уменьшить движение»: просто имя с курсорами, потом спокойное исчезновение
+        cursors.forEach((c) => (c.style.opacity = '1'));
+        await wait(900);
+        await loader.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }).finished;
         finish();
         return;
       }
 
-      loader.classList.add('is-ready');
-      const start = performance.now();
-      const frame = (now: number) => {
-        const t = now - start;
-        // сайт загрузился (или ждём уже слишком долго) — переходим к имени
-        if (t >= RUN && (pageLoaded || t >= MAX_WAIT)) {
-          outro();
-          return;
-        }
-        const i = Math.min(Math.floor(t / STEP), words.length - 1);
-        word.textContent = t - i * STEP < GLITCH ? scramble(words[i]) : words[i];
-        // пока сайт не загрузился, счётчик останавливается на 99
-        setProgress(Math.min(t / RUN, pageLoaded ? 1 : 0.99));
-        requestAnimationFrame(frame);
-      };
-      requestAnimationFrame(frame);
+      const t0 = performance.now();
+      // фон: светлая вспышка → красная → тёмный фон экрана
+      flash.animate(
+        [
+          { backgroundColor: PALE, opacity: 1, easing: 'steps(1, end)' },
+          { backgroundColor: ACCENT, opacity: 1, offset: 0.5, easing: 'steps(1, end)' },
+          { backgroundColor: ACCENT, opacity: 0 },
+        ],
+        { duration: FLASH, fill: 'both' },
+      );
+      enter(aMain, aGhost, [
+        'translate(-2%, -30%) scale(7.5) rotate(-3deg)',
+        'translate(-3%, -46%) scale(4.4) rotate(-3deg)',
+        'translate(-4%, -55%) scale(2.6) rotate(-3deg)',
+      ]);
+      enter(bMain, bGhost, [
+        'translate(3%, 40%) scale(7.5) rotate(4deg)',
+        'translate(5%, 60%) scale(4.4) rotate(4deg)',
+        'translate(6%, 72%) scale(2.6) rotate(4deg)',
+      ]);
+      cursorIn(cursors[0], 0, IN - 120);
+      cursorIn(cursors[1], 1, IN + 20);
+      cursorIn(cursors[2], 2, IN + 140);
+
+      // держим имя, пока не прошло MIN_HOLD и сайт не загрузился (но не дольше MAX_HOLD)
+      while (true) {
+        const t = performance.now() - t0;
+        if (t >= MAX_HOLD || (t >= MIN_HOLD && pageLoaded)) break;
+        await wait(50);
+      }
+
+      // уход: курсоры улетают, имя и фамилия плавно расходятся в стороны, а тёмный экран между ними
+      // постепенно растворяется — сайт открывается, как будто раздвигаются шторы
+      cursors.forEach((c, i) => cursorOut(c, i));
+      await wait(120);
+      leave(aMain, aGhost, -1);
+      leave(bMain, bGhost, 1);
+      await wait(OUT * 0.4);
+      const fade = loader.animate([{ opacity: 1 }, { opacity: 0 }], { duration: OUT * 0.6, easing: 'ease-in-out', fill: 'forwards' });
+      // если вкладка в фоне и браузер «притормозил» анимации — всё равно убираем экран вовремя
+      await Promise.race([fade.finished, wait(OUT * 0.6 + 150)]);
+      finish();
     })();
+
+    // вернулись кнопкой «Назад» и страница достана из памяти браузера — экран загрузки не нужен
+    addEventListener('pageshow', (e) => {
+      if (e.persisted) finish();
+    });
   }
 </script>

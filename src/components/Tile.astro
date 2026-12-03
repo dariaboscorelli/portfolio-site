@@ -132,6 +132,22 @@ const grayscale = (site as { grayscaleCovers?: boolean }).grayscaleCovers !== fa
     color: var(--text);
     text-transform: uppercase;
   }
+  /* При наведении на плитку название заливается фирменным красным слева направо.
+     Цвет букв — это фон, обрезанный по тексту: левая половина красная, правая светлая;
+     при наведении фон плавно сдвигается, и красный «наливается» в буквы. Только для устройств с мышью. */
+  @media (hover: hover) {
+    .tile__title {
+      background: linear-gradient(90deg, var(--accent) 50%, var(--text) 50%) 100% 0 / 200% 100% no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      transition: background-position 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    .tile:hover .tile__title,
+    .tile:focus-visible .tile__title {
+      background-position: 0 0;
+    }
+  }
   .tile__summary {
     font-size: 16px;
     line-height: 1.45;

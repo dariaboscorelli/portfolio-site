@@ -2,7 +2,7 @@
 import site from '../data/site.json';
 import { u } from '../lib/url';
 
-// Имя в шапке время от времени «шифруется» в одно из этих слов и обратно (скрипт ниже)
+// Имя в шапке время от времени «прокручивается» в одно из этих слов и обратно (скрипт ниже)
 const WORDS = ['Дизайнер', 'Брендинг', 'Киберспорт', 'Айдентика', 'Упаковка', 'Реклама', 'SMM', 'Трансляции'];
 // ширина места под имя закреплена по длине имени (шрифт моноширинный), поэтому меню стоит как в макете
 // и не дёргается при смене слов; слова чуть длиннее имени просто заходят в промежуток перед меню
@@ -50,10 +50,28 @@ const nameWidth = site.name.length;
     white-space: nowrap;
   }
   .header__name {
+    display: inline-block;
+    height: 1.25em;
     font-weight: 600;
     font-size: 18px;
-    line-height: normal;
+    line-height: 1.25em;
     color: var(--accent);
+  }
+  /* «Прокрутка» букв имени (колонки создаёт скрипт ниже): каждая буква — окошко высотой в строку,
+     в нём две буквы друг над другом; окошко прокручивается вверх, и на место старой буквы приезжает новая */
+  .header__name :global(.rl) {
+    display: inline-block;
+    height: 1.25em;
+    overflow: hidden;
+    vertical-align: top;
+  }
+  .header__name :global(.rl__in) {
+    display: block;
+    will-change: transform;
+  }
+  .header__name :global(.rl__in > span) {
+    display: block;
+    height: 1.25em;
   }
   .header__nav {
     display: flex;
@@ -87,59 +105,92 @@ const nameWidth = site.name.length;
 </style>
 
 <script>
-  // Имя в шапке: стоит NAME_HOLD, потом «шифруется» в очередное слово, оно стоит WORD_HOLD,
-  // и имя возвращается. Пока курсор на имени — показывается имя, смена слов на паузе.
-  // Если в системе включено «уменьшить движение» — всегда только имя.
+  // Имя в шапке. Смена текста — «прокрутка» букв вверх, как в счётчике: старая буква уезжает,
+  // снизу приезжает новая.
+  // — Само по себе имя стоит NAME_HOLD, потом прокручивается в очередное слово (оно стоит WORD_HOLD) и обратно.
+  // — При наведении слова перелистываются дальше одно за другим (каждые FLIP_EVERY), пока курсор на имени;
+  //   курсор ушёл — возвращается имя.
+  // Анимация — только сдвиг (transform), её считает видеокарта, поэтому она плавная.
+  // Если в системе включено «уменьшить движение» — всегда только имя, без анимации.
   const NAME_HOLD = 4500; // мс — сколько стоит имя
   const WORD_HOLD = 1500; // мс — сколько стоит слово
-  const MORPH = 500; // мс — перебор букв при смене
-  const CHARS = 'АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЭЮЯ#%&*/<>01';
+  const ROLL = 460; // мс — прокрутка одной буквы
+  const STAGGER = 32; // мс — задержка между соседними буквами
+  const FLIP_EVERY = 1100; // мс — как часто перелистывается слово, пока курсор на имени
 
   const el = document.querySelector<HTMLElement>('.header__name');
   if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const name = el.textContent ?? '';
     const words: string[] = JSON.parse(el.dataset.words ?? '[]');
+    let current = name;
     let next = 0;
     let timer = 0;
-    let raf = 0;
+    let anims: Animation[] = [];
 
-    // перебор букв из того, что сейчас написано, в слово `to`: буквы встают на место слева направо
-    const morph = (to: string, done?: () => void) => {
-      cancelAnimationFrame(raf);
-      const start = performance.now();
-      const frame = (now: number) => {
-        const t = now - start;
-        let out = '';
-        for (let k = 0; k < to.length; k++) {
-          const settled = to[k] === ' ' || t > 60 + k * ((MORPH - 120) / to.length);
-          out += settled ? to[k] : CHARS[(Math.random() * CHARS.length) | 0];
-        }
-        el.textContent = out;
-        if (t < MORPH) raf = requestAnimationFrame(frame);
-        else {
+    const cell = (ch?: string) => {
+      const s = document.createElement('span');
+      s.textContent = ch && ch !== ' ' ? ch : ' ';
+      return s;
+    };
+
+    // прокрутка из того, что написано сейчас, в текст `to`
+    const roll = (to: string, done?: () => void) => {
+      anims.forEach((a) => a.cancel());
+      const from = current;
+      current = to;
+      const n = Math.max(from.length, to.length);
+      const inners: HTMLElement[] = [];
+      const cols: HTMLElement[] = [];
+      for (let i = 0; i < n; i++) {
+        const col = document.createElement('span');
+        col.className = 'rl';
+        const inner = document.createElement('span');
+        inner.className = 'rl__in';
+        inner.append(cell(from[i]), cell(to[i]));
+        col.append(inner);
+        cols.push(col);
+        inners.push(inner);
+      }
+      el.replaceChildren(...cols);
+      anims = inners.map((inner, i) =>
+        inner.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-50%)' }], {
+          duration: ROLL,
+          delay: i * STAGGER,
+          easing: 'cubic-bezier(0.76, 0, 0.24, 1)',
+          fill: 'forwards',
+        }),
+      );
+      anims[anims.length - 1]?.finished
+        .then(() => {
           el.textContent = to;
+          anims = [];
           done?.();
-        }
-      };
-      raf = requestAnimationFrame(frame);
+        })
+        .catch(() => {});
     };
 
     const showWord = () => {
-      morph(words[next], () => (timer = window.setTimeout(showName, WORD_HOLD)));
+      roll(words[next], () => (timer = window.setTimeout(showName, WORD_HOLD)));
       next = (next + 1) % words.length;
     };
-    const showName = () => morph(name, () => (timer = window.setTimeout(showWord, NAME_HOLD)));
+    const showName = () => roll(name, () => (timer = window.setTimeout(showWord, NAME_HOLD)));
 
     if (words.length) {
       timer = window.setTimeout(showWord, NAME_HOLD);
+      // при наведении имя «перелистывается» дальше по словам: Упаковка → Реклама → …,
+      // пока курсор на имени; когда курсор уходит — возвращается имя
+      const flip = () => {
+        roll(words[next]);
+        next = (next + 1) % words.length;
+        timer = window.setTimeout(flip, FLIP_EVERY);
+      };
       el.addEventListener('mouseenter', () => {
         clearTimeout(timer);
-        if (el.textContent !== name) morph(name);
-        else cancelAnimationFrame(raf);
+        flip();
       });
       el.addEventListener('mouseleave', () => {
         clearTimeout(timer);
-        timer = window.setTimeout(showWord, NAME_HOLD);
+        roll(name, () => (timer = window.setTimeout(showWord, NAME_HOLD)));
       });
     }
   }
