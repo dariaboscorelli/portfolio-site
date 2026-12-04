@@ -1,17 +1,17 @@
 slug: winline-pro-league-s3
 title: WINLINE PRO LEAGUE S3
-tag: КИБЕРСПОРТ · ТРАНСЛЯЦИИ
+tag: КИБЕРСПОРТ · ТРАНСЛЯЦИИ · ТУРНИРЫ · HUD
 category:
   - esports
-summary: "Графика для третьего сезона турнира Winline Pro League по
-  Counter-Strike 2: HUD трансляции, эфирная графика и SMM-пакет."
+summary: "Графика турнира Winline Pro League по CS 2: HUD трансляции, эфирная
+  графика и SMM-пакет."
 order: 2
 showOnHome: true
 cover: /images/uploads/pari-tsar-gory-cover.jpg
 coverVideo: /images/uploads/wpl_web2_333.mp4
 coverHeight: 400
-lead: "Графика для третьего сезона турнира Winline Pro League по Counter-Strike
-  2: HUD трансляции, эфирная графика и SMM-пакет."
+lead: "Графика для третьего сезона турнира Winline Pro League по CS 2: HUD
+  трансляции, эфирная графика и SMM-пакет."
 client: Winline
 role: Дизайнер
 tools: Figma, Photoshop, Nana Banana
@@ -64,4 +64,4 @@ sections:
         src: /images/uploads/pari-tsar-gory-08.jpg
     text: "HUD и эфирная графика шли на трансляциях матчей, а SMM-пакет - в соцсетях
       турнира. Все шаблоны в одном стиле: фиолетовый цвет, оранжевый акцент
-      Winline и 3D-оружие из игры."
+      Winline и стилизованное 3D-оружие из игры."
