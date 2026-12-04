@@ -1,27 +1,27 @@
 slug: avulus-esports
 title: avulus esports
-tag: КИБЕРСПОРТ
+tag: КИБЕРСПОРТ · SMM
 category:
   - ads
-summary: "SMM-макеты для киберспортивной команды Avulus по Dota 2: анонсы
-  матчей, расписание, результаты и посты со спонсором."
+summary: SMM-макеты для киберспортивной команды Avulus по Dota 2.
 order: 3
 showOnHome: true
 cover: /images/uploads/avulus-esports-cover.jpg
 coverHeight: 400
+lead: "SMM-макеты для киберспортивной команды Avulus по Dota 2: анонсы матчей,
+  расписание, результаты игр и посты со спонсором."
 client: AVULUS
 role: Дизайнер
 tools: Figma, Photoshop, Nana Banana
 sections:
   - label: ЗАДАЧА
-    text: Разработать SMM-макеты для соцсетей команды Avulus на турнирах DreamLeague
-      и PGL Wallachia. Посты должны быстро выходить к каждому матчу, держать
-      единый узнаваемый стиль и встраивать спонсора FONBET.
+    text: Своевременно создавать SMM-макеты для соцсетей команды Avulus на турнирах
+      DreamLeague и PGL Wallachia. Посты должны быстро выходить к каждому матчу,
+      держать единый узнаваемый стиль команды.
   - label: РЕЗУЛЬТАТ
     text: "Макеты выходили в соцсетях Avulus на DreamLeague Season 24–26 и PGL
       Wallachia Season 3. Шаблоны легко обновлять под каждый матч: меняются
-      соперник, время, формат и счёт. Тёмно-зелёный с красным и монохромные
-      3D-образы героев Dota 2 делают посты команды узнаваемыми в ленте."
+      соперник, время, формат и счёт, что упрощало работу SMM специалисту."
     media:
       - type: image
         src: /images/uploads/avulus-esports-01.jpg
