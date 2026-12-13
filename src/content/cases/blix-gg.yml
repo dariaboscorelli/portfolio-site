@@ -3,15 +3,14 @@ title: Blix.GG
 tag: КИБЕРСПОРТ · ПРЕВЬЮ
 category:
   - esports
-summary: "Обложки для статей и гайдов BLIX об играх: CS2, Overwatch 2 и игровые
-  новинки."
+summary: "Обложки для статей и гайдов BLIX об играх: CS2, Valorant, Dota 2,
+  Mobile Legends и др."
 order: 16
 showOnHome: true
 cover: /images/uploads/blix-gg-cover.jpg
 coverHeight: 520
-lead: |-
-  Обложки для статей и гайдов BLIX
-  об играх: CS2, Overwatch 2 и игровые новинки.
+lead: "Обложки для статей и гайдов BLIX об играх: CS2, Valorant, Dota 2, Mobile
+  Legends и др."
 client: BLIX.GG
 role: Дизайнер
 tools: Figma, Blender, Photoshop
@@ -20,8 +19,8 @@ sections:
     text: Сделать серию обложек для статей и гайдов BLIX.GG. Каждая обложка должна
       выделяться в ленте и в поиске и сразу показывать тему статьи.
   - label: ПРИМЕНЕНИЕ
-    text: Обложки сделаны для статей и гайдов BLIX. Цвет и главный объект меняются
-      под тему, от синего ножа до неоново-розового оружия.
+    text: Обложки сделаны для статей и гайдов BLIX по ТЗ от клиента. Цвет и главный
+      объект меняются под тему, от синего ножа до неоново-розового оружия.
     media:
       - type: row
         gap: 26
