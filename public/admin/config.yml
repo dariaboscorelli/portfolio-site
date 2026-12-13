@@ -133,7 +133,7 @@ collections:
           - { name: year, label: 'Год (в подвале)', widget: string }
           - { name: email, label: 'Почта', widget: string }
           - { name: telegram, label: 'Telegram (без @)', widget: string }
-          - { name: behance, label: 'Ссылка на Behance', widget: string, required: false }
+          - { name: behance, label: 'Ссылка на Behance', widget: string, required: false, hint: 'Пусто — Behance в подвале не показывается' }
           - { name: resume, label: 'Резюме (PDF)', widget: file, choose_url: false }
           - { name: resumeNote, label: 'Подпись к резюме на странице «Контакты»', widget: string }
           - name: home

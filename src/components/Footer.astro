@@ -8,11 +8,10 @@ import site from '../data/site.json';
     <div class="footer__contacts">
       <a class="fill-text" href={`mailto:${site.email}`}>{site.email}</a>
       <a class="fill-text" href={`https://t.me/${site.telegram}`} target="_blank" rel="noopener">Telegram ↗</a>
+      {/* Behance показывается, только если в админке заполнена ссылка на него */}
       {
-        site.behance ? (
+        site.behance && (
           <a class="fill-text" href={site.behance} target="_blank" rel="noopener">Behance ↗</a>
-        ) : (
-          <span class="fill-text">Behance ↗</span>
         )
       }
     </div>

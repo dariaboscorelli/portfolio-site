@@ -293,7 +293,7 @@
             contactRow('РЕЗЮМЕ', d.resumeNote, 'Скачать ↓'),
           ),
         )),
-        note('Подвал — на всех страницах, кроме «Контактов»', d.behance ? null : 'ссылка на Behance не заполнена'),
+        note('Подвал — на всех страницах, кроме «Контактов»', null),
         z(h(
           'footer',
           { className: 'footer' },
@@ -301,7 +301,7 @@
             'div',
             { className: 'footer__top' },
             h('p', { className: 'footer__title' }, 'Давайте работать', h('br'), 'вместе'),
-            h('div', { className: 'footer__contacts' }, h('span', null, d.email || ''), h('span', null, 'Telegram ↗'), h('span', null, 'Behance ↗')),
+            h('div', { className: 'footer__contacts' }, h('span', null, d.email || ''), h('span', null, 'Telegram ↗'), d.behance ? h('span', null, 'Behance ↗') : null),
           ),
           h('div', { className: 'footer__bottom' }, h('p', null, '© ' + (d.year || '') + ' dariaboscorelli'), h('span', { className: 'footer__up' }, 'Наверх ↑')),
         )),
