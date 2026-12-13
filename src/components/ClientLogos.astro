@@ -1,6 +1,6 @@
 ---
-// Лента логотипов клиентов — позиции и размеры перенесены из макета (группа шириной 1936 px,
-// видимая часть обрезается по ширине колонки, как в Figma).
+// Лента логотипов клиентов — позиции и размеры перенесены из макета (группа шириной 1936 px).
+// Лента бежит влево по кругу, видимая часть обрезается по ширине колонки.
 import { u } from '../lib/url';
 type Logo = { src: string; x: number; y: number; w: number; h: number; style?: string };
 const L = u('/images/logos/');
@@ -31,23 +31,35 @@ const box = (x: number, y: number, w: number, h: number) =>
   `left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
 ---
 
+<!-- Бегущая строка: лента повторена дважды и без остановки едет влево; когда первая копия
+     уезжает целиком, на её месте ровно стоит вторая — поэтому стыка не видно -->
 <div class="logos" aria-label="Клиенты">
-  <div class="logos__strip">
-    {logos.map((l) => <img src={L + l.src} alt="" style={`${box(l.x, l.y, l.w, l.h)};${l.style ?? ''}`} />)}
-    <!-- AVULUS: подпись под знаком -->
-    <span class="logos__avulus" style="left:701.75px;top:54.73px">AVULUS</span>
-    <!-- знак с маской -->
-    <span
-      class="logos__masked"
-      style={`${box(992.76, 4.4, 61.75, 61.232)};-webkit-mask-image:url(${L}logo-11-mask.svg);mask-image:url(${L}logo-11-mask.svg);-webkit-mask-size:61.748px 61.25px;mask-size:61.748px 61.25px;-webkit-mask-position:-0.003px -0.023px;mask-position:-0.003px -0.023px`}
-    >
-      <img src={L + 'logo-11.svg'} alt="" />
-    </span>
-    <!-- белый логотип, вырезанный маской -->
-    <span
-      class="logos__masked logos__masked--white"
-      style={`${box(1742, 15.76, 82.452, 37.784)};-webkit-mask-image:url(${L}logo-18-mask.png);mask-image:url(${L}logo-18-mask.png);-webkit-mask-size:84.135px 18.28px;mask-size:84.135px 18.28px;-webkit-mask-position:-1.683px 10.096px;mask-position:-1.683px 10.096px`}
-    ></span>
+  <div class="logos__track">
+    {
+      [0, 1].map((copy) => (
+        <div class="logos__strip" aria-hidden={copy === 1 ? 'true' : undefined}>
+          {logos.map((l) => (
+            <img src={L + l.src} alt="" style={`${box(l.x, l.y, l.w, l.h)};${l.style ?? ''}`} />
+          ))}
+          {/* AVULUS: подпись под знаком */}
+          <span class="logos__avulus" style="left:701.75px;top:54.73px">
+            AVULUS
+          </span>
+          {/* знак с маской */}
+          <span
+            class="logos__masked"
+            style={`${box(992.76, 4.4, 61.75, 61.232)};-webkit-mask-image:url(${L}logo-11-mask.svg);mask-image:url(${L}logo-11-mask.svg);-webkit-mask-size:61.748px 61.25px;mask-size:61.748px 61.25px;-webkit-mask-position:-0.003px -0.023px;mask-position:-0.003px -0.023px`}
+          >
+            <img src={L + 'logo-11.svg'} alt="" />
+          </span>
+          {/* белый логотип, вырезанный маской */}
+          <span
+            class="logos__masked logos__masked--white"
+            style={`${box(1742, 15.76, 82.452, 37.784)};-webkit-mask-image:url(${L}logo-18-mask.png);mask-image:url(${L}logo-18-mask.png);-webkit-mask-size:84.135px 18.28px;mask-size:84.135px 18.28px;-webkit-mask-position:-1.683px 10.096px;mask-position:-1.683px 10.096px`}
+          />
+        </div>
+      ))
+    }
   </div>
 </div>
 
@@ -58,12 +70,40 @@ const box = (x: number, y: number, w: number, h: number) =>
     height: 76px;
     overflow: hidden;
   }
-  .logos__strip {
+  /* две копии ленты подряд; после каждой — такой же промежуток 24px, как между логотипами,
+     поэтому сдвиг на половину дорожки (-50%) = ровно одна копия с промежутком */
+  .logos__track {
     position: absolute;
     left: 0;
     top: 3px;
+    display: flex;
+    width: max-content;
+    animation: logos-run 40s linear infinite;
+    will-change: transform;
+  }
+  .logos__strip {
+    position: relative;
+    flex: 0 0 1936px;
     width: 1936px;
     height: 70px;
+    margin-right: 24px;
+  }
+  @keyframes logos-run {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  /* навели курсор — лента останавливается, чтобы можно было рассмотреть логотип */
+  @media (hover: hover) {
+    .logos:hover .logos__track {
+      animation-play-state: paused;
+    }
+  }
+  /* если в системе включено «уменьшить движение» — лента стоит на месте */
+  @media (prefers-reduced-motion: reduce) {
+    .logos__track {
+      animation: none;
+    }
   }
   .logos__strip > * {
     position: absolute;
