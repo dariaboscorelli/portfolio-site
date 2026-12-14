@@ -13,7 +13,7 @@ coverHeight: 520
 lead: "Графика для медиа-турнира по CS2: трансляция, SMM, игровой HUD, ИИ-портреты."
 client: BetBoom
 role: Ведущий дизайнер
-tools: Figma, Photoshop, Nano Banana
+tools: Figma, Photoshop, AI
 sections:
   - label: ЗАДАЧА
     text: "Адаптировать Key Visual под графику турнира: сцены для трансляции,

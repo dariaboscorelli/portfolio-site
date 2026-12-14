@@ -12,7 +12,7 @@ lead: "SMM-макеты для киберспортивной команды Avu
   расписание, результаты игр и посты со спонсором."
 client: AVULUS
 role: Дизайнер
-tools: Figma, Photoshop, Nano Banana
+tools: Figma, Photoshop, AI, Blender
 sections:
   - label: ЗАДАЧА
     text: Своевременно создавать SMM-макеты для соцсетей команды Avulus на турнирах
